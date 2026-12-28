@@ -1,0 +1,16 @@
+# Cluster-wide durable storage quotas. All nodes must use identical limits.
+# Changes require stopping the whole cluster and starting it again.
+storageLimits:
+  retainedMessages:
+    maxEntries: 100000
+    maxBytes: 268435456
+  publishAcl:
+    maxEntries: 100000
+  subscribeAcl:
+    maxEntries: 100000
+  rules:
+    maxEntries: 10000
+  actionConfigs:
+    maxEntries: 10000
+  connectorConfigs:
+    maxEntries: 10000

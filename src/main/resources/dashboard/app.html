@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太一 Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2a2d3e; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3d4e; }
+    .nav-active { color: #06b6d4 !important; background: rgba(6,182,212,0.08) !important; border-right: 2px solid #06b6d4; }
+    .chart-container { width: 100%; }
+  </style>
+</head>
+<body class="bg-[#0f1117] text-slate-200" x-data="dashboardApp()" x-init="init()" x-cloak>
+
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="w-[220px] min-w-[220px] bg-[#1a1d27] border-r border-[#2a2d3e] flex flex-col">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5 px-4 py-4 border-b border-[#2a2d3e]">
+        <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[15px] font-bold text-slate-100 leading-none">太一</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">MQTT Broker</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto py-3">
+        <!-- Monitor -->
+        <div class="px-4 mb-1">
+          <span class="text-[10px] font-semibold text-slate-600 uppercase tracking-widest">Monitor</span>
+        </div>
+        <a @click.prevent="setPage('overview')" href="#overview"
+          :class="page === 'overview' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Overview
+        </a>
+        <a @click.prevent="setPage('metrics')" href="#metrics"
+          :class="page === 'metrics' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+          </svg>
+          Metrics
+        </a>
+
+        <!-- Management -->
+        <div class="px-4 mt-3 mb-1">
+          <span class="text-[10px] font-semibold text-slate-600 uppercase tracking-widest">Management</span>
+        </div>
+        <a @click.prevent="setPage('devices')" href="#devices"
+          :class="page === 'devices' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          Devices
+          <span x-show="stats.onlineDevices > 0" x-text="stats.onlineDevices"
+            class="ml-auto text-[10px] font-semibold bg-cyan-500 text-white px-1.5 py-0.5 rounded-full leading-none"></span>
+        </a>
+        <a @click.prevent="setPage('auth')" href="#auth"
+          :class="page === 'auth' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+          </svg>
+          Auth Users
+        </a>
+        <a @click.prevent="setPage('acl')" href="#acl"
+          :class="page === 'acl' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          ACL Rules
+        </a>
+        <a @click.prevent="setPage('rules')" href="#rules"
+          :class="page === 'rules' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          Rules Engine
+        </a>
+        <a @click.prevent="setPage('connectors')" href="#connectors"
+          :class="page === 'connectors' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 16l-4-4V8.82C14.16 8.4 15 7.3 15 6c0-1.66-1.34-3-3-3S9 4.34 9 6c0 1.3.84 2.4 2 2.82V12l-4 4H3v5h5v-3.05l4-4.2 4 4.2V21h5v-5h-4z"/>
+          </svg>
+          Connectors
+        </a>
+        <a @click.prevent="setPage('actions')" href="#actions"
+          :class="page === 'actions' ? 'nav-active' : ''"
+          class="flex items-center gap-2.5 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-[#1e2130] text-[13px] cursor-pointer transition-colors">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+          Actions
+        </a>
+      </nav>
+
+      <!-- User Footer -->
+      <div class="border-t border-[#2a2d3e] p-3">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 bg-[#2a2d3e] rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-medium text-slate-300 truncate" x-text="currentUser"></div>
+            <div class="text-[10px] text-slate-600">Administrator</div>
+          </div>
+          <button @click="logout" class="text-slate-600 hover:text-red-400 transition-colors" title="Logout">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+      <!-- Top Bar -->
+      <header class="h-[52px] bg-[#1a1d27] border-b border-[#2a2d3e] flex items-center px-5 flex-shrink-0">
+        <h1 class="text-[15px] font-semibold text-slate-100 capitalize" x-text="pageTitle"></h1>
+        <div class="ml-auto flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full inline-block"
+              :class="cluster.online ? 'bg-emerald-500' : 'bg-yellow-500'"></span>
+            <span class="text-xs text-slate-500" x-text="cluster.statusText"></span>
+          </div>
+          <span class="text-[#2a2d3e]">|</span>
+          <button @click="refreshPage" :disabled="loading"
+            class="text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-40" title="Refresh">
+            <svg class="w-4 h-4" :class="loading ? 'animate-spin' : ''" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 overflow-y-auto p-5">
+
+        <!-- ===== OVERVIEW PAGE ===== -->
+        <div x-show="page === 'overview'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+            <div class="bg-[#1e2130] border border-cyan-500/20 bg-cyan-500/5 rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Online Devices</div>
+              <div class="text-3xl font-bold text-cyan-400 my-1.5" x-text="stats.onlineDevices"></div>
+              <div class="text-[11px] text-slate-500">of <span x-text="stats.totalDevices"></span> total</div>
+            </div>
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Active Rules</div>
+              <div class="text-3xl font-bold text-slate-100 my-1.5" x-text="stats.activeRules"></div>
+              <div class="text-[11px] text-slate-500">of <span x-text="stats.totalRules"></span> total</div>
+            </div>
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Auth Users</div>
+              <div class="text-3xl font-bold text-slate-100 my-1.5" x-text="stats.totalUsers"></div>
+              <div class="text-[11px] text-slate-500">Active accounts</div>
+            </div>
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">ACL Rules</div>
+              <div class="text-3xl font-bold text-slate-100 my-1.5" x-text="stats.totalAcl"></div>
+              <div class="text-[11px] text-slate-500">Pub + Sub entries</div>
+            </div>
+          </div>
+
+          <!-- Recent Devices Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <div class="flex items-center px-5 py-3.5 border-b border-[#2a2d3e]">
+              <h2 class="text-[14px] font-semibold text-slate-200">Recent Devices</h2>
+              <button @click="setPage('devices')" class="ml-auto text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+                View All →
+              </button>
+            </div>
+            <div x-show="overview.devices.length === 0" class="px-5 py-8 text-center text-sm text-slate-600">
+              No devices connected
+            </div>
+            <table x-show="overview.devices.length > 0" class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-2.5 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Client ID</th>
+                  <th class="text-left px-5 py-2.5 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                  <th class="text-left px-5 py-2.5 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Node</th>
+                  <th class="text-left px-5 py-2.5 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Type</th>
+                  <th class="text-left px-5 py-2.5 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Last Seen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="d in overview.devices" :key="d.id">
+                  <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs">
+                      <div class="flex items-center gap-2">
+                        <span :class="d.isConnected ? 'bg-emerald-500' : 'bg-slate-600'" class="w-1.5 h-1.5 rounded-full flex-shrink-0"></span>
+                        <span class="text-slate-300" x-text="d.id"></span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3">
+                      <span :class="d.isConnected ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-700/50 text-slate-500'"
+                        class="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                        x-text="d.isConnected ? 'Online' : 'Offline'"></span>
+                    </td>
+                    <td class="px-5 py-3 text-xs text-slate-500 font-mono" x-text="d.nodeId || '—'"></td>
+                    <td class="px-5 py-3 text-xs text-slate-500 hidden md:table-cell" x-text="d.deviceType || '—'"></td>
+                    <td class="px-5 py-3 text-xs text-slate-600 hidden lg:table-cell" x-text="formatTime(d.lastLoginAt)"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== METRICS PAGE ===== -->
+        <div x-show="page === 'metrics'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <!-- Prometheus Error Banner -->
+          <div x-show="metricsError" class="mb-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg px-4 py-3">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-yellow-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-sm text-yellow-400" x-text="metricsError"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4">
+              <h3 class="text-[13px] font-semibold text-slate-300 mb-3">Message Rate (msg/s)</h3>
+              <div id="chart-msg-rate" class="chart-container" style="height:240px"></div>
+            </div>
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4">
+              <h3 class="text-[13px] font-semibold text-slate-300 mb-3">Connection Count</h3>
+              <div id="chart-connections" class="chart-container" style="height:240px"></div>
+            </div>
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4 lg:col-span-2">
+              <div class="flex items-center mb-3">
+                <h3 class="text-[13px] font-semibold text-slate-300">Metrics Summary</h3>
+                <span class="ml-auto text-[11px] text-slate-600">Data from Prometheus</span>
+              </div>
+              <div id="chart-summary" class="chart-container" style="height:200px"></div>
+            </div>
+          </div>
+          <div class="mt-4 p-3 bg-[#1e2130] border border-[#2a2d3e] rounded-xl text-xs text-slate-600">
+            <span class="text-cyan-500 font-medium">Note:</span> Real-time metrics require Prometheus to be configured.
+            Connect via <span class="font-mono text-slate-500">config/metrics.yaml</span>.
+          </div>
+        </div>
+
+        <!-- ===== DEVICES PAGE ===== -->
+        <div x-show="page === 'devices'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <!-- Search & Filter Bar -->
+          <div class="flex items-center gap-3 mb-4">
+            <div class="relative flex-1 max-w-xs">
+              <svg class="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+              </svg>
+              <input x-model="devices.search" @input="searchDevices" type="text" placeholder="Search client ID..."
+                class="w-full pl-9 pr-3 py-2 bg-[#1e2130] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+            </div>
+            <label class="flex items-center gap-2 text-sm text-slate-400 cursor-pointer">
+              <input type="checkbox" x-model="devices.onlineOnly" @change="loadDevices"
+                class="rounded accent-cyan-500 w-3.5 h-3.5">
+              Online only
+            </label>
+            <span class="ml-auto text-xs text-slate-600">
+              <span x-text="devices.total"></span> devices
+            </span>
+          </div>
+
+          <!-- Devices Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <div x-show="devices.loading" class="px-5 py-8 text-center text-sm text-slate-600">
+              <svg class="animate-spin w-5 h-5 mx-auto mb-2 text-cyan-500" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+              </svg>
+              Loading devices...
+            </div>
+            <div x-show="!devices.loading && devices.list.length === 0" class="px-5 py-10 text-center text-sm text-slate-600">
+              No devices found
+            </div>
+            <table x-show="!devices.loading && devices.list.length > 0" class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Client ID</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Node</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Device Type</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden xl:table-cell">Last Login</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="d in devices.list" :key="d.id">
+                  <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                    <td class="px-5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span :class="d.isConnected ? 'bg-emerald-500' : 'bg-slate-600'" class="w-1.5 h-1.5 rounded-full flex-shrink-0"></span>
+                        <span class="font-mono text-xs text-slate-200" x-text="d.id"></span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3">
+                      <span :class="d.isConnected ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-700/50 text-slate-500'"
+                        class="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                        x-text="d.isConnected ? 'Online' : 'Offline'"></span>
+                    </td>
+                    <td class="px-5 py-3 text-xs text-slate-500 font-mono hidden md:table-cell" x-text="d.nodeId || '—'"></td>
+                    <td class="px-5 py-3 text-xs text-slate-500 hidden lg:table-cell" x-text="d.deviceType || '—'"></td>
+                    <td class="px-5 py-3 text-xs text-slate-600 hidden xl:table-cell" x-text="formatTime(d.lastLoginAt)"></td>
+                    <td class="px-5 py-3">
+                      <button x-show="d.isConnected" @click="kickDevice(d.id)"
+                        class="text-[11px] px-2.5 py-1 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-md transition-colors font-medium">
+                        Kick
+                      </button>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+            <!-- Pagination -->
+            <div x-show="devices.total > devices.pageSize" class="flex items-center justify-between px-5 py-3 border-t border-[#2a2d3e]">
+              <span class="text-xs text-slate-600">
+                Page <span x-text="devices.page"></span> of <span x-text="Math.ceil(devices.total / devices.pageSize)"></span>
+              </span>
+              <div class="flex gap-1">
+                <button @click="devices.page > 1 && (devices.page--, loadDevices())" :disabled="devices.page <= 1"
+                  class="px-2.5 py-1 text-xs bg-[#1a1d27] border border-[#2a2d3e] rounded-md text-slate-400 hover:text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                  ← Prev
+                </button>
+                <button @click="devices.page < Math.ceil(devices.total/devices.pageSize) && (devices.page++, loadDevices())"
+                  :disabled="devices.page >= Math.ceil(devices.total/devices.pageSize)"
+                  class="px-2.5 py-1 text-xs bg-[#1a1d27] border border-[#2a2d3e] rounded-md text-slate-400 hover:text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                  Next →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== AUTH USERS PAGE ===== -->
+        <div x-show="page === 'auth'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <div class="flex items-center gap-3 mb-4">
+            <h2 class="text-sm text-slate-400"><span x-text="auth.users.length"></span> users</h2>
+            <button @click="auth.showAdd = true"
+              class="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              Add User
+            </button>
+          </div>
+
+          <!-- Add User Modal -->
+          <div x-show="auth.showAdd" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-sm p-6" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-4">Add User</h3>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Username</label>
+                <input x-model="auth.newUser.username" type="text" placeholder="Enter username"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Password</label>
+                <input x-model="auth.newUser.password" type="password" placeholder="Enter password"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div x-show="auth.error" class="mb-3 text-xs text-red-400" x-text="auth.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="auth.showAdd = false; auth.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200 transition-colors">Cancel</button>
+                <button @click="createUser"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Create
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <div x-show="auth.loading" class="px-5 py-8 text-center text-sm text-slate-600">Loading users...</div>
+            <div x-show="!auth.loading && auth.users.length === 0" class="px-5 py-10 text-center text-sm text-slate-600">No users found</div>
+            <table x-show="!auth.loading && auth.users.length > 0" class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Username</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Created At</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Last Login</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="u in auth.users" :key="u.username">
+                  <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                    <td class="px-5 py-3">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 bg-[#2a2d3e] rounded-md flex items-center justify-center">
+                          <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                          </svg>
+                        </div>
+                        <span class="text-slate-200 font-medium" x-text="u.username"></span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3">
+                      <span :class="u.isActive ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-700/50 text-slate-500'"
+                        class="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                        x-text="u.isActive ? 'Active' : 'Inactive'"></span>
+                    </td>
+                    <td class="px-5 py-3 text-xs text-slate-600 hidden md:table-cell" x-text="formatTime(u.createdAt)"></td>
+                    <td class="px-5 py-3 text-xs text-slate-600 hidden lg:table-cell" x-text="formatTime(u.lastLoginAt)"></td>
+                    <td class="px-5 py-3">
+                      <div class="flex items-center gap-1">
+                        <button @click="openChangePassword(u.username)"
+                          class="text-[11px] px-2 py-1 bg-[#2a2d3e] hover:bg-[#3a3d4e] text-slate-400 hover:text-slate-200 rounded-md transition-colors">
+                          Change Pwd
+                        </button>
+                        <button @click="deleteUser(u.username)"
+                          :disabled="u.username === currentUser"
+                          class="text-[11px] px-2 py-1 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-md transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Change Password Modal -->
+          <div x-show="auth.showPwd" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-sm p-6" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-1">Change Password</h3>
+              <p class="text-xs text-slate-500 mb-4">User: <span class="font-mono text-slate-300" x-text="auth.editUsername"></span></p>
+              <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">New Password</label>
+                <input x-model="auth.newPassword" type="password" placeholder="Enter new password"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div x-show="auth.error" class="mb-3 text-xs text-red-400" x-text="auth.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="auth.showPwd = false; auth.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+                <button @click="changePassword"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Update
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ACL PAGE ===== -->
+        <div x-show="page === 'acl'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <!-- ACL Tabs -->
+          <div class="flex gap-1 mb-4 bg-[#1a1d27] border border-[#2a2d3e] rounded-lg p-1 w-fit">
+            <button @click="acl.tab = 'publish'"
+              :class="acl.tab === 'publish' ? 'bg-[#2a2d3e] text-slate-200' : 'text-slate-500 hover:text-slate-300'"
+              class="px-4 py-1.5 rounded-md text-xs font-semibold transition-colors">
+              Publish ACL
+            </button>
+            <button @click="acl.tab = 'subscribe'"
+              :class="acl.tab === 'subscribe' ? 'bg-[#2a2d3e] text-slate-200' : 'text-slate-500 hover:text-slate-300'"
+              class="px-4 py-1.5 rounded-md text-xs font-semibold transition-colors">
+              Subscribe ACL
+            </button>
+          </div>
+
+          <!-- Add ACL Rule -->
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-sm text-slate-400">
+              <span x-text="acl.tab === 'publish' ? acl.publishRules.length : acl.subscribeRules.length"></span> rules
+            </span>
+            <button @click="acl.showAdd = true; acl.error = ''"
+              class="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              Add Rule
+            </button>
+          </div>
+
+          <!-- Add ACL Modal -->
+          <div x-show="acl.showAdd" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-sm p-6" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-4">Add ACL Rule</h3>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Type</label>
+                <select x-model="acl.newRule.type"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <option value="publish">Publish</option>
+                  <option value="subscribe">Subscribe</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Client ID</label>
+                <input x-model="acl.newRule.clientId" type="text" placeholder="e.g. sensor-001 or *"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Topic Pattern</label>
+                <input x-model="acl.newRule.topicPattern" type="text" placeholder="e.g. sensors/# or devices/+/data"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Action</label>
+                <select x-model="acl.newRule.action"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <option value="allow">Allow</option>
+                  <option value="deny">Deny</option>
+                </select>
+              </div>
+              <div x-show="acl.error" class="mb-3 text-xs text-red-400" x-text="acl.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="acl.showAdd = false; acl.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+                <button @click="createAclRule"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Create
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACL Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <template x-if="acl.tab === 'publish'">
+              <table class="w-full text-sm">
+                <thead><tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Client ID</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Topic Pattern</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Action</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Del</th>
+                </tr></thead>
+                <tbody>
+                  <template x-for="(r, i) in acl.publishRules" :key="i">
+                    <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                      <td class="px-5 py-3 font-mono text-xs text-slate-300" x-text="r.clientId || '*'"></td>
+                      <td class="px-5 py-3 font-mono text-xs text-slate-400" x-text="r.topicPattern"></td>
+                      <td class="px-5 py-3">
+                        <span :class="(r.action || r.permit) === 'allow' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'"
+                          class="text-[11px] font-semibold px-2 py-0.5 rounded-full capitalize"
+                          x-text="r.action || r.permit"></span>
+                      </td>
+                      <td class="px-5 py-3">
+                        <button @click="deleteAclRule('publish', r)"
+                          class="text-slate-600 hover:text-red-400 transition-colors">
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </template>
+                  <tr x-show="acl.publishRules.length === 0">
+                    <td colspan="4" class="px-5 py-8 text-center text-sm text-slate-600">No publish ACL rules</td>
+                  </tr>
+                </tbody>
+              </table>
+            </template>
+            <template x-if="acl.tab === 'subscribe'">
+              <table class="w-full text-sm">
+                <thead><tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Client ID</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Topic Pattern</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Action</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Del</th>
+                </tr></thead>
+                <tbody>
+                  <template x-for="(r, i) in acl.subscribeRules" :key="i">
+                    <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                      <td class="px-5 py-3 font-mono text-xs text-slate-300" x-text="r.clientId || '*'"></td>
+                      <td class="px-5 py-3 font-mono text-xs text-slate-400" x-text="r.topicPattern"></td>
+                      <td class="px-5 py-3">
+                        <span :class="(r.action || r.permit) === 'allow' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'"
+                          class="text-[11px] font-semibold px-2 py-0.5 rounded-full capitalize"
+                          x-text="r.action || r.permit"></span>
+                      </td>
+                      <td class="px-5 py-3">
+                        <button @click="deleteAclRule('subscribe', r)"
+                          class="text-slate-600 hover:text-red-400 transition-colors">
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </template>
+                  <tr x-show="acl.subscribeRules.length === 0">
+                    <td colspan="4" class="px-5 py-8 text-center text-sm text-slate-600">No subscribe ACL rules</td>
+                  </tr>
+                </tbody>
+              </table>
+            </template>
+          </div>
+        </div>
+
+        <!-- ===== RULES ENGINE PAGE ===== -->
+        <div x-show="page === 'rules'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-sm text-slate-400"><span x-text="rules.list.length"></span> rules</span>
+            <button @click="openRuleModal()"
+              class="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              New Rule
+            </button>
+          </div>
+
+          <!-- Rule Modal -->
+          <div x-show="rules.showModal" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-4" x-text="rules.editingId ? 'Edit Rule' : 'New Rule'"></h3>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Rule Name</label>
+                <input x-model="rules.form.name" type="text" placeholder="e.g. Forward sensor data"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Event Type</label>
+                <select x-model="rules.form.eventType"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <option value="MESSAGE_PUBLISH">Message Publish</option>
+                  <option value="MESSAGE_RECEIVE">Message Receive</option>
+                  <option value="MESSAGE_ACK">Message Ack</option>
+                  <option value="MESSAGE_DROP">Message Drop</option>
+                  <option value="CLIENT_CONNECT">Client Connect</option>
+                  <option value="CLIENT_DISCONNECT">Client Disconnect</option>
+                  <option value="CLIENT_SUBSCRIBE">Client Subscribe</option>
+                  <option value="CLIENT_AUTH">Client Auth</option>
+                  <option value="CLIENT_UNSUBSCRIBE">Client Unsubscribe</option>
+                  <option value="CLIENT_ACL">Client ACL</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Condition Type</label>
+                <select x-model="rules.form.conditionType"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <option value="SQL">SQL Condition</option>
+                  <option value="SCRIPT">AviatorScript</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Topic Filter</label>
+                <input type="text" x-model="rules.form.topicFilter" placeholder="e.g. sensors/#"
+                    class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5" x-text="rules.form.conditionType === 'SCRIPT' ? 'Script Condition' : 'SQL Condition'"></label>
+                <textarea x-model="rules.form.script" rows="3"
+                  :placeholder="rules.form.conditionType === 'SCRIPT' ? 'Enter AviatorScript expression...' : &quot;SELECT * FROM 'sensors/#' WHERE temperature > 30&quot;"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono text-xs resize-y"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Actions (select multiple)</label>
+                <div class="bg-[#111827] border border-[#2a2d3e] rounded-lg p-2 max-h-32 overflow-y-auto">
+                  <template x-for="a in actions.list" :key="a.id">
+                    <label class="flex items-center gap-2 py-1 px-1 hover:bg-[#1e2130] rounded cursor-pointer">
+                      <input type="checkbox" :value="a.id" x-model="rules.form.actionIds"
+                        class="rounded accent-cyan-500 w-3.5 h-3.5">
+                      <span class="text-xs text-slate-300" x-text="a.name + ' (' + a.type?.replace(/_/g, ' ') + ')'"></span>
+                    </label>
+                  </template>
+                  <div x-show="actions.list.length === 0" class="text-xs text-slate-600 py-2 px-1">
+                    No actions available. Create actions first in the Actions page.
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Priority</label>
+                <input x-model.number="rules.form.priority" type="number" min="0" max="100" value="0"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-4">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Description</label>
+                <input x-model="rules.form.description" type="text" placeholder="Optional description"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div x-show="rules.error" class="mb-3 text-xs text-red-400" x-text="rules.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="rules.showModal = false; rules.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+                <button @click="saveRule"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rules Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <div x-show="rules.loading" class="px-5 py-8 text-center text-sm text-slate-600">Loading rules...</div>
+            <div x-show="!rules.loading && rules.list.length === 0" class="px-5 py-10 text-center text-sm text-slate-600">No rules configured</div>
+            <table x-show="!rules.loading && rules.list.length > 0" class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Name</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Event Type</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Actions</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="r in rules.list" :key="r.ruleId">
+                  <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                    <td class="px-5 py-3">
+                      <div class="font-medium text-slate-200" x-text="r.name || r.ruleId"></div>
+                      <div class="text-xs text-slate-500 mt-0.5 font-mono truncate max-w-[200px]" x-text="r.script || '—'"></div>
+                    </td>
+                    <td class="px-5 py-3 hidden md:table-cell">
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400"
+                        x-text="r.eventTypeLabel || r.eventType || '—'"></span>
+                    </td>
+                    <td class="px-5 py-3 hidden lg:table-cell">
+                      <div class="flex flex-wrap gap-1">
+                        <template x-for="a in (r.actions || [])" :key="a.id">
+                          <span class="text-[10px] px-1.5 py-0.5 bg-cyan-500/10 text-cyan-400 rounded font-medium"
+                            x-text="a.name"></span>
+                        </template>
+                        <span x-show="!r.actions || r.actions.length === 0" class="text-[10px] text-slate-600">No actions</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3">
+                      <span :class="r.enabled ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-700/50 text-slate-500'"
+                        class="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                        x-text="r.enabled ? 'Enabled' : 'Disabled'"></span>
+                    </td>
+                    <td class="px-5 py-3">
+                      <div class="flex items-center gap-1">
+                        <button @click="openRuleModal(r)"
+                          class="text-[11px] px-2 py-1 bg-[#2a2d3e] hover:bg-[#3a3d4e] text-slate-400 hover:text-slate-200 rounded-md transition-colors">
+                          Edit
+                        </button>
+                        <button x-show="!r.enabled" @click="toggleRule(r, true)"
+                          class="text-[11px] px-2 py-1 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-md transition-colors font-medium">
+                          Enable
+                        </button>
+                        <button x-show="r.enabled" @click="toggleRule(r, false)"
+                          class="text-[11px] px-2 py-1 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 rounded-md transition-colors font-medium">
+                          Disable
+                        </button>
+                        <button @click="deleteRule(r.ruleId)"
+                          class="text-[11px] px-2 py-1 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-md transition-colors">
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== CONNECTORS PAGE ===== -->
+        <div x-show="page === 'connectors'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="flex gap-1 bg-[#1a1d27] border border-[#2a2d3e] rounded-lg p-1 w-fit">
+              <button @click="connectors.typeFilter = ''"
+                :class="connectors.typeFilter === '' ? 'bg-[#2a2d3e] text-slate-200' : 'text-slate-500 hover:text-slate-300'"
+                class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+                All
+              </button>
+              <template x-for="t in connectorTypes" :key="t">
+                <button @click="connectors.typeFilter = t"
+                  :class="connectors.typeFilter === t ? 'bg-[#2a2d3e] text-slate-200' : 'text-slate-500 hover:text-slate-300'"
+                  class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors capitalize" x-text="t.replace('_', ' ').toLowerCase()">
+                </button>
+              </template>
+            </div>
+            <span class="ml-auto text-xs text-slate-600"><span x-text="filteredConnectors.length"></span> connectors</span>
+            <button @click="openConnectorModal()"
+              class="flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              New Connector
+            </button>
+          </div>
+
+          <!-- Connector Config Modal -->
+          <div x-show="connectors.showModal" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-lg p-6 max-h-[80vh] overflow-y-auto" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-4" x-text="connectors.editingId ? 'Edit Connector' : 'New Connector'"></h3>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Name</label>
+                <input x-model="connectors.form.name" type="text" placeholder="Connector name"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Type</label>
+                <select x-model="connectors.form.type" @change="updateConnectorTemplate()"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <template x-for="t in connectorTypes" :key="t">
+                    <option :value="t" x-text="t.replace('_', ' ')"></option>
+                  </template>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Description</label>
+                <input x-model="connectors.form.description" type="text" placeholder="Optional description"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-4">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Config (JSON)</label>
+                <textarea x-model="connectors.form.configJson" rows="8"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono text-xs resize-y"
+                  placeholder='{"bootstrap.servers": "localhost:9092"}'></textarea>
+              </div>
+              <div x-show="connectors.error" class="mb-3 text-xs text-red-400" x-text="connectors.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="connectors.showModal = false; connectors.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+                <button x-show="connectors.editingId" @click="testConnector()"
+                  class="px-4 py-2 text-xs bg-amber-500 hover:bg-amber-400 text-white font-semibold rounded-lg transition-colors">
+                  Test
+                </button>
+                <button @click="saveConnector()"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connectors Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <template x-for="c in filteredConnectors" :key="c.id">
+              <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-4 hover:border-cyan-500/30 transition-colors">
+                <div class="flex items-start justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <div :class="getConnectorTypeColor(c.type)" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold">
+                      <span x-text="c.type?.charAt(0) || '?'"></span>
+                    </div>
+                    <div>
+                      <div class="font-medium text-slate-200" x-text="c.name"></div>
+                      <div class="text-[10px] text-slate-500 uppercase" x-text="c.type?.replace('_', ' ')"></div>
+                    </div>
+                  </div>
+                  <span :class="c.enabled ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-700/50 text-slate-500'"
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded-full" x-text="c.enabled ? 'Active' : 'Inactive'"></span>
+                </div>
+                <div class="text-xs text-slate-500 mb-3 line-clamp-2 font-mono" x-text="JSON.stringify(c.config || {}, null, 2)"></div>
+                <div class="flex gap-1.5">
+                  <button @click="openConnectorModal(c)"
+                    class="flex-1 text-[11px] px-2 py-1.5 bg-[#2a2d3e] hover:bg-[#3a3d4e] text-slate-400 hover:text-slate-200 rounded-md transition-colors">
+                    Edit
+                  </button>
+                  <button @click="testConnectorById(c.id)"
+                    class="flex-1 text-[11px] px-2 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 rounded-md transition-colors">
+                    Test
+                  </button>
+                  <button @click="deleteConnector(c.id)"
+                    class="flex-1 text-[11px] px-2 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-md transition-colors">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </template>
+            <div x-show="filteredConnectors.length === 0" class="col-span-full bg-[#1e2130] border border-[#2a2d3e] rounded-xl p-10 text-center text-sm text-slate-600">
+              No connectors configured
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ACTIONS PAGE ===== -->
+        <div x-show="page === 'actions'" x-transition:enter="transition-opacity duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-sm text-slate-400"><span x-text="actions.list.length"></span> actions</span>
+            <button @click="openActionModal()"
+              class="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              New Action
+            </button>
+          </div>
+
+          <!-- Action Config Modal -->
+          <div x-show="actions.showModal" x-transition class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl w-full max-w-lg p-6 max-h-[80vh] overflow-y-auto" @click.stop>
+              <h3 class="text-[15px] font-semibold text-slate-100 mb-4" x-text="actions.editingId ? 'Edit Action' : 'New Action'"></h3>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Name</label>
+                <input x-model="actions.form.name" type="text" placeholder="Action name"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Type</label>
+                <select x-model="actions.form.type" @change="updateActionTemplate()"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <template x-for="t in actionTypes" :key="t">
+                    <option :value="t" x-text="t.replace(/_/g, ' ')"></option>
+                  </template>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Connector</label>
+                <select x-model="actions.form.connectorId"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                  <option value="">Select connector...</option>
+                  <template x-for="c in connectors.list.filter(connector => !connector.inputOnly)" :key="c.id">
+                    <option :value="c.id" x-text="c.name + ' (' + c.type + ')'"></option>
+                  </template>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" x-model="actions.form.enabled" class="rounded accent-cyan-500 w-4 h-4">
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Enabled</span>
+                </label>
+              </div>
+              <p class="mb-3 text-xs text-slate-400">Automatic retries are unavailable.</p>
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Description</label>
+                <input x-model="actions.form.description" type="text" placeholder="Optional description"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div class="mb-4">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Config (JSON)</label>
+                <textarea x-model="actions.form.configJson" rows="6"
+                  class="w-full px-3 py-2 bg-[#111827] border border-[#2a2d3e] rounded-lg text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono text-xs resize-y"
+                  placeholder='{"topic": "output/topic"}'></textarea>
+              </div>
+              <div x-show="actions.error" class="mb-3 text-xs text-red-400" x-text="actions.error"></div>
+              <div class="flex gap-2 justify-end">
+                <button @click="actions.showModal = false; actions.error = ''" class="px-4 py-2 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+                <button @click="saveAction()"
+                  class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold rounded-lg transition-colors">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions Table -->
+          <div class="bg-[#1e2130] border border-[#2a2d3e] rounded-xl overflow-hidden">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#2a2d3e]">
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Name</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Type</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Connector</th>
+                  <th class="text-left px-5 py-3 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="a in actions.list" :key="a.id">
+                  <tr class="border-b border-[#1a1d27] hover:bg-[#1a1d27]/40 transition-colors">
+                    <td class="px-5 py-3">
+                      <div class="font-medium text-slate-200" x-text="a.name"></div>
+                      <div class="text-xs text-slate-600 mt-0.5" x-text="a.description || ''"></div>
+                    </td>
+                    <td class="px-5 py-3 hidden md:table-cell">
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 uppercase"
+                        x-text="a.type?.replace(/_/g, ' ')"></span>
+                    </td>
+                    <td class="px-5 py-3 hidden lg:table-cell">
+                      <span class="text-xs text-slate-400 font-mono" x-text="getConnectorName(a.connectorId)"></span>
+                    </td>
+                    <td class="px-5 py-3">
+                      <div class="flex items-center gap-1">
+                        <button @click="openActionModal(a)"
+                          class="text-[11px] px-2 py-1 bg-[#2a2d3e] hover:bg-[#3a3d4e] text-slate-400 hover:text-slate-200 rounded-md transition-colors">
+                          Edit
+                        </button>
+                        <button @click="deleteAction(a.id)"
+                          class="text-[11px] px-2 py-1 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-md transition-colors">
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+            <div x-show="actions.list.length === 0" class="px-5 py-10 text-center text-sm text-slate-600">No actions configured</div>
+          </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div x-show="toast.show" x-transition
+          :class="toast.type === 'error' ? 'bg-red-500/90' : 'bg-emerald-500/90'"
+          class="fixed bottom-5 right-5 px-4 py-2.5 rounded-lg text-white text-sm font-medium shadow-lg z-50 flex items-center gap-2">
+          <svg x-show="toast.type === 'success'" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          <svg x-show="toast.type === 'error'" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span x-text="toast.message"></span>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '';
+    function authHeaders() {
+      const token = localStorage.getItem('taiyi_token');
+      return { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+    }
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(API_BASE + path, { ...options, headers: { ...authHeaders(), ...(options.headers || {}) } });
+      if (res.status === 401) { localStorage.removeItem('taiyi_token'); window.location.href = '/dashboard/'; return null; }
+      return res;
+    }
+
+    function dashboardApp() {
+      return {
+        page: 'overview',
+        loading: false,
+        currentUser: localStorage.getItem('taiyi_user') || 'admin',
+        toast: { show: false, message: '', type: 'success' },
+        stats: { onlineDevices: 0, totalDevices: 0, activeRules: 0, totalRules: 0, totalUsers: 0, totalAcl: 0 },
+        overview: { devices: [] },
+        devices: { list: [], total: 0, page: 1, pageSize: 20, search: '', onlineOnly: false, loading: false },
+        auth: { users: [], loading: false, showAdd: false, showPwd: false, newUser: { username: '', password: '' }, editUsername: '', newPassword: '', error: '' },
+        acl: { tab: 'publish', publishRules: [], subscribeRules: [], loading: false, showAdd: false, newRule: { type: 'publish', clientId: '', topicPattern: '', action: 'allow' }, error: '' },
+        rules: { list: [], loading: false, showModal: false, editingId: null, form: { name: '', eventType: 'MESSAGE_PUBLISH', conditionType: 'SQL', script: '', actionIds: [], priority: 0, description: '', topicFilter: '#' }, error: '' },
+        metricsSummary: null,
+        metricsError: null,
+        metricsTimeData: null,
+        metricsConnTimeData: null,
+        cluster: { online: false, nodes: [], statusText: 'Cluster status unknown' },
+        connectorTypes: [],
+        actionTypes: ['MESSAGE_FORWARD', 'MESSAGE_TRANSFORM', 'BATCH_SEND'],
+        connectors: { list: [], typeFilter: '', showModal: false, editingId: null, form: { name: '', type: 'KAFKA_PRODUCER', description: '', configJson: '{}' }, error: '' },
+        actions: { list: [], loading: false, showModal: false, editingId: null, form: { name: '', type: 'MESSAGE_FORWARD', connectorId: '', description: '', configJson: '{}', enabled: true }, error: '' },
+        charts: {},
+
+        get pageTitle() {
+          const titles = { overview: 'Overview', metrics: 'Metrics', devices: 'Devices', auth: 'Auth Users', acl: 'ACL Rules', rules: 'Rules Engine', connectors: 'Connectors', actions: 'Actions' };
+          return titles[this.page] || this.page;
+        },
+
+        async init() {
+          const token = localStorage.getItem('taiyi_token');
+          if (!token) { window.location.href = '/dashboard/'; return; }
+          await this.loadConnectorTypes();
+          await this.loadClusterNodes();
+          await this.loadPage('overview');
+        },
+
+        async setPage(p) {
+          this.page = p;
+          await this.loadPage(p);
+          if (p === 'metrics') { this.$nextTick(() => this.initCharts()); }
+        },
+
+        async refreshPage() { await this.loadPage(this.page); },
+
+        async loadPage(p) {
+          this.loading = true;
+          try {
+            await this.loadClusterNodes();
+            if (p === 'overview') await this.loadOverview();
+            else if (p === 'devices') await this.loadDevices();
+            else if (p === 'auth') await this.loadUsers();
+            else if (p === 'acl') await this.loadAcl();
+            else if (p === 'rules') await this.loadRules();
+            else if (p === 'metrics') await this.loadMetrics();
+            else if (p === 'connectors') await this.loadConnectors();
+            else if (p === 'actions') await this.loadActions();
+          } finally { this.loading = false; }
+        },
+
+        async loadOverview() {
+          const [devRes, ruleRes, userRes] = await Promise.allSettled([
+            apiFetch('/api/devices?page=1&size=10'),
+            apiFetch('/api/rules'),
+            apiFetch('/api/auth/users')
+          ]);
+          if (devRes.status === 'fulfilled' && devRes.value?.ok) {
+            const d = await devRes.value.json();
+            const items = d.data || [];
+            this.overview.devices = Array.isArray(items) ? items.slice(0, 8) : [];
+            this.stats.totalDevices = d.total || items.length;
+            this.stats.onlineDevices = this.overview.devices.filter(x => x.isConnected).length;
+          }
+          if (ruleRes.status === 'fulfilled' && ruleRes.value?.ok) {
+            const d = await ruleRes.value.json();
+            const items = d.data || d.rules || [];
+            this.stats.totalRules = Array.isArray(items) ? items.length : 0;
+            this.stats.activeRules = Array.isArray(items) ? items.filter(r => r.enabled).length : 0;
+          }
+          if (userRes.status === 'fulfilled' && userRes.value?.ok) {
+            const d = await userRes.value.json();
+            const items = d.data || [];
+            this.stats.totalUsers = Array.isArray(items) ? items.filter(u => u.isActive).length : 0;
+          }
+        },
+
+        async loadClusterNodes() {
+          try {
+            const res = await apiFetch('/api/cluster/nodes');
+            if (!res?.ok) {
+              this.cluster = { online: false, nodes: [], statusText: 'Cluster unavailable' };
+              return;
+            }
+
+            const payload = await res.json();
+            const nodes = payload.nodes || payload.data || [];
+            const list = Array.isArray(nodes) ? nodes : [];
+            const onlineCount = list.filter(n => n.status !== 'offline').length;
+            this.cluster = {
+              online: onlineCount > 0,
+              nodes: list,
+              statusText: onlineCount > 0
+                ? `Cluster online · ${onlineCount} node${onlineCount > 1 ? 's' : ''}`
+                : 'Cluster unavailable'
+            };
+          } catch (e) {
+            this.cluster = { online: false, nodes: [], statusText: 'Cluster unavailable' };
+          }
+        },
+
+        async loadDevices() {
+          this.devices.loading = true;
+          try {
+            const params = new URLSearchParams({ page: this.devices.page, size: this.devices.pageSize });
+            if (this.devices.search) params.set('search', this.devices.search);
+            if (this.devices.onlineOnly) params.set('onlineOnly', 'true');
+            const res = await apiFetch(`/api/devices?${params}`);
+            if (res?.ok) {
+              const d = await res.json();
+              this.devices.list = d.data || [];
+              this.devices.total = d.total || 0;
+            }
+          } finally { this.devices.loading = false; }
+        },
+
+        searchDevices: debounce(function() { this.devices.page = 1; this.loadDevices(); }, 400),
+
+        async kickDevice(clientId) {
+          if (!confirm(`Kick device: ${clientId}?`)) return;
+          const res = await apiFetch(`/api/devices/${clientId}/kick`, { method: 'POST' });
+          if (res?.ok) { this.showToast('Device kicked successfully'); this.loadDevices(); }
+          else { this.showToast('Failed to kick device', 'error'); }
+        },
+
+        async loadUsers() {
+          this.auth.loading = true;
+          try {
+            const res = await apiFetch('/api/auth/users');
+            if (res?.ok) { const d = await res.json(); this.auth.users = d.data || []; }
+          } finally { this.auth.loading = false; }
+        },
+
+        async createUser() {
+          this.auth.error = '';
+          if (!this.auth.newUser.username) { this.auth.error = 'Username required'; return; }
+          if (!this.auth.newUser.password) { this.auth.error = 'Password required'; return; }
+          const res = await apiFetch('/api/auth/users', { method: 'POST', body: JSON.stringify(this.auth.newUser) });
+          if (res?.ok) {
+            this.auth.showAdd = false;
+            this.auth.newUser = { username: '', password: '' };
+            this.showToast('User created');
+            await this.loadUsers();
+          } else {
+            const d = await res.json();
+            this.auth.error = d.message || d.error || 'Failed to create user';
+          }
+        },
+
+        openChangePassword(username) { this.auth.editUsername = username; this.auth.newPassword = ''; this.auth.error = ''; this.auth.showPwd = true; },
+
+        async changePassword() {
+          this.auth.error = '';
+          if (!this.auth.newPassword) { this.auth.error = 'Password required'; return; }
+          const res = await apiFetch(`/api/auth/users/${this.auth.editUsername}`, { method: 'PUT', body: JSON.stringify({ password: this.auth.newPassword }) });
+          if (res?.ok) {
+            this.auth.showPwd = false;
+            this.showToast('Password updated');
+          } else {
+            const d = await res.json();
+            this.auth.error = d.message || d.error || 'Failed to update password';
+          }
+        },
+
+        async deleteUser(username) {
+          if (!confirm(`Delete user: ${username}?`)) return;
+          const res = await apiFetch(`/api/auth/users/${username}`, { method: 'DELETE' });
+          if (res?.ok) { this.showToast('User deleted'); await this.loadUsers(); }
+          else { this.showToast('Failed to delete user', 'error'); }
+        },
+
+        async loadAcl() {
+          this.acl.loading = true;
+          try {
+            const [pubRes, subRes] = await Promise.allSettled([
+              apiFetch('/api/acl/publish'),
+              apiFetch('/api/acl/subscribe')
+            ]);
+            if (pubRes.status === 'fulfilled' && pubRes.value?.ok) { const d = await pubRes.value.json(); this.acl.publishRules = d.data || []; }
+            if (subRes.status === 'fulfilled' && subRes.value?.ok) { const d = await subRes.value.json(); this.acl.subscribeRules = d.data || []; }
+            this.stats.totalAcl = this.acl.publishRules.length + this.acl.subscribeRules.length;
+          } finally { this.acl.loading = false; }
+        },
+
+        async createAclRule() {
+          this.acl.error = '';
+          if (!this.acl.newRule.topicPattern) { this.acl.error = 'Topic pattern required'; return; }
+          const endpoint = `/api/acl/${this.acl.newRule.type}`;
+          const body = { clientId: this.acl.newRule.clientId, topicPattern: this.acl.newRule.topicPattern, action: this.acl.newRule.action };
+          const res = await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(body) });
+          if (res?.ok) {
+            this.acl.showAdd = false;
+            this.acl.newRule = { type: 'publish', clientId: '', topicPattern: '', action: 'allow' };
+            this.showToast('ACL rule created');
+            await this.loadAcl();
+          } else {
+            const d = await res?.json();
+            this.acl.error = d?.error || 'Failed to create rule';
+          }
+        },
+
+        async deleteAclRule(type, rule) {
+          const id = rule.id || rule.ruleId;
+          if (!id) { this.showToast('Cannot identify rule', 'error'); return; }
+          if (!confirm('Delete this ACL rule?')) return;
+          const res = await apiFetch(`/api/acl/${type}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          if (res?.ok) { this.showToast('Rule deleted'); await this.loadAcl(); }
+          else { this.showToast('Failed to delete rule', 'error'); }
+        },
+
+        async loadRules() {
+          this.rules.loading = true;
+          try {
+            await this.loadActions();
+            const res = await apiFetch('/api/rules');
+            if (res?.ok) { const d = await res.json(); this.rules.list = d.data || d.rules || []; }
+          } finally { this.rules.loading = false; }
+        },
+
+        openRuleModal(rule = null) {
+          if (rule) {
+            this.rules.editingId = rule.ruleId;
+            this.rules.form = {
+              name: rule.name || '',
+              eventType: rule.eventType || 'MESSAGE_PUBLISH',
+              conditionType: rule.conditionType || 'SQL',
+              script: rule.script || '',
+              actionIds: rule.actionIds || [],
+              priority: rule.priority || 0,
+              description: rule.description || ''
+            };
+          } else {
+            this.rules.editingId = null;
+            this.rules.form = { name: '', eventType: 'MESSAGE_PUBLISH', conditionType: 'SQL', script: '', actionIds: [], priority: 0, description: '', topicFilter: '#' };
+          }
+          this.rules.error = '';
+          this.rules.showModal = true;
+        },
+
+        async saveRule() {
+          this.rules.error = '';
+          if (!this.rules.form.name) { this.rules.error = 'Rule name required'; return; }
+          if (!this.rules.form.script) { this.rules.error = 'SQL condition required'; return; }
+          const body = {
+            name: this.rules.form.name,
+            eventType: this.rules.form.eventType,
+            conditionType: this.rules.form.conditionType,
+            script: this.rules.form.script,
+            actionIds: this.rules.form.actionIds,
+            priority: this.rules.form.priority,
+            description: this.rules.form.description,
+            topicFilter: this.rules.form.topicFilter
+          };
+          const res = this.rules.editingId
+            ? await apiFetch(`/api/rules/${this.rules.editingId}`, { method: 'PUT', body: JSON.stringify(body) })
+            : await apiFetch('/api/rules', { method: 'POST', body: JSON.stringify(body) });
+          if (res?.ok) {
+            this.rules.showModal = false;
+            this.showToast('Rule saved');
+            await this.loadRules();
+          } else {
+            const d = await res?.json();
+            this.rules.error = d?.error || 'Failed to save rule';
+          }
+        },
+
+        async toggleRule(rule, enable) {
+          const action = enable ? 'enable' : 'disable';
+          const res = await apiFetch(`/api/rules/${rule.ruleId}/${action}`, { method: 'POST' });
+          if (res?.ok) { this.showToast(`Rule ${action}d`); await this.loadRules(); }
+          else { this.showToast(`Failed to ${action} rule`, 'error'); }
+        },
+
+        async deleteRule(ruleId) {
+          if (!confirm('Delete this rule?')) return;
+          const res = await apiFetch(`/api/rules/${ruleId}`, { method: 'DELETE' });
+          if (res?.ok) { this.showToast('Rule deleted'); await this.loadRules(); }
+          else { this.showToast('Failed to delete rule', 'error'); }
+        },
+
+        // ===== Connectors =====
+        get filteredConnectors() {
+          if (!this.connectors.typeFilter) return this.connectors.list;
+          return this.connectors.list.filter(c => c.type === this.connectors.typeFilter);
+        },
+
+        getConnectorTypeColor(type) {
+          const colors = {
+            'KAFKA_PRODUCER': 'bg-orange-500/20 text-orange-400',
+            'MYSQL': 'bg-blue-500/20 text-blue-400',
+            'POSTGRESQL': 'bg-indigo-500/20 text-indigo-400',
+            'HTTP': 'bg-green-500/20 text-green-400'
+          };
+          return colors[type] || 'bg-slate-500/20 text-slate-400';
+        },
+
+        getConnectorTemplates() {
+          return {
+            'KAFKA_PRODUCER': '{\n  "brokers": "localhost:9092",\n  "topic": "output-topic",\n  "propertiesRef": "kafkaProducerComponent"\n}',
+            'KAFKA_CONSUMER': '{\n  "brokers": "localhost:9092",\n  "topic": "input-topic",\n  "groupId": "taiyi-input",\n  "autoOffsetReset": "latest"\n}',
+            'NATS_CONSUMER': '{\n  "servers": "nats://localhost:4222",\n  "topic": "input.events"\n}',
+            'RABBITMQ_CONSUMER': '{\n  "hostname": "localhost",\n  "portNumber": "5672",\n  "exchangeName": "input.events",\n  "queueName": "taiyi-input",\n  "routingKey": "input.event"\n}',
+            'PULSAR_CONSUMER': '{\n  "serviceUrl": "pulsar://localhost:6650",\n  "persistence": "persistent",\n  "tenant": "public",\n  "namespace": "default",\n  "topic": "input-events",\n  "subscriptionName": "taiyi-input"\n}',
+            'ROCKETMQ_CONSUMER': '{\n  "namesrvAddr": "localhost:9876",\n  "topic": "input-events",\n  "consumerGroup": "taiyi-input",\n  "subscribeTags": "*"\n}',
+            'MQTT_FORWARD': '{\n  "brokerUrl": "tcp://localhost:1883",\n  "topic": "output/topic",\n  "clientId": "taiyi-forward"\n}',
+            'MYSQL': '{\n  "jdbcUrl": "jdbc:mysql://localhost:3306/mydb",\n  "username": "root",\n  "password": "password",\n  "table": "messages"\n}',
+            'POSTGRESQL': '{\n  "jdbcUrl": "jdbc:postgresql://localhost:5432/mydb",\n  "username": "postgres",\n  "password": "password",\n  "table": "messages"\n}',
+            'HTTP': '{\n  "url": "http://localhost:8080/api/webhook",\n  "method": "POST",\n  "headers": { "Content-Type": "application/json" }\n}'
+          };
+        },
+
+        updateConnectorTemplate() {
+          const templates = this.getConnectorTemplates();
+          if (!this.connectors.form.configJson || this.connectors.form.configJson === '{}') {
+            this.connectors.form.configJson = templates[this.connectors.form.type] || '{}';
+          }
+        },
+
+        async loadConnectorTypes() {
+          try {
+            const res = await apiFetch('/api/connectors/types');
+            if (res?.ok) {
+              const d = await res.json();
+              this.connectorTypes = (d.data || []).map(t => t.value);
+            }
+          } catch (e) { /* fallback: keep empty */ }
+        },
+
+        async loadConnectors() {
+          try {
+            const res = await apiFetch('/api/connectors');
+            if (res?.ok) { const d = await res.json(); this.connectors.list = d.data || d.connectors || []; }
+          } catch (e) { console.error('Load connectors failed', e); }
+        },
+
+        openConnectorModal(connector = null) {
+          if (connector) {
+            this.connectors.editingId = connector.id;
+            this.connectors.form = {
+              name: connector.name || '',
+              type: connector.type || 'KAFKA_PRODUCER',
+              description: connector.description || '',
+              configJson: JSON.stringify(connector.config || {}, null, 2)
+            };
+          } else {
+            this.connectors.editingId = null;
+            this.connectors.form = { name: '', type: 'KAFKA_PRODUCER', description: '', configJson: this.getConnectorTemplates()['KAFKA_PRODUCER'] };
+          }
+          this.connectors.error = '';
+          this.connectors.showModal = true;
+        },
+
+        async saveConnector() {
+          this.connectors.error = '';
+          if (!this.connectors.form.name) { this.connectors.error = 'Name required'; return; }
+          let config;
+          try { config = JSON.parse(this.connectors.form.configJson); }
+          catch (e) { this.connectors.error = 'Invalid JSON config'; return; }
+          const body = { name: this.connectors.form.name, type: this.connectors.form.type, description: this.connectors.form.description, config };
+          const res = this.connectors.editingId
+            ? await apiFetch(`/api/connectors/${this.connectors.editingId}`, { method: 'PUT', body: JSON.stringify(body) })
+            : await apiFetch('/api/connectors', { method: 'POST', body: JSON.stringify(body) });
+          if (res?.ok) {
+            this.connectors.showModal = false;
+            this.showToast('Connector saved');
+            await this.loadConnectors();
+          } else {
+            const d = await res?.json();
+            this.connectors.error = d?.error || 'Failed to save connector';
+          }
+        },
+
+        async testConnector() {
+          if (!this.connectors.editingId) { this.showToast('Save connector first', 'error'); return; }
+          await this.testConnectorById(this.connectors.editingId);
+        },
+
+        async testConnectorById(id) {
+          const res = await apiFetch(`/api/connectors/${id}/test`, { method: 'POST' });
+          const body = await res?.json();
+          if (!res?.ok) {
+            this.showToast(body?.error || 'Test failed', 'error');
+            return;
+          }
+          const result = body.data;
+          const success = result?.success === true;
+          this.showToast(result?.message || (success ? 'Connection successful' : 'Connection failed'), success ? 'success' : 'error');
+        },
+
+        async deleteConnector(id) {
+          if (!confirm('Delete this connector?')) return;
+          const res = await apiFetch(`/api/connectors/${id}`, { method: 'DELETE' });
+          if (res?.ok) { this.showToast('Connector deleted'); await this.loadConnectors(); }
+          else if (res?.status === 409) {
+            const d = await res.json();
+            const refs = d?.data?.referencedBy || [];
+            this.showToast(`Cannot delete: connector referenced by actions: ${refs.join(', ')}`, 'error');
+          }
+          else { this.showToast('Failed to delete connector', 'error'); }
+        },
+
+        // ===== Actions =====
+        getConnectorName(connectorId) {
+          const c = this.connectors.list.find(x => x.id === connectorId);
+          return c ? c.name : connectorId || '—';
+        },
+
+        getActionTemplates() {
+          return {
+            'MESSAGE_FORWARD': '{\n  "topic": "output/topic"\n}',
+            'MESSAGE_TRANSFORM': '{\n  "template": "Device ${deviceId} value: ${value}",\n  "outputTopic": "transformed/topic"\n}',
+            'BATCH_SEND': '{\n  "batch.size": 100,\n  "flush.interval.ms": 5000\n}'
+          };
+        },
+
+        updateActionTemplate() {
+          const templates = this.getActionTemplates();
+          if (!this.actions.form.configJson || Object.values(this.getActionTemplates()).includes(this.actions.form.configJson)) {
+            this.actions.form.configJson = templates[this.actions.form.type] || '{}';
+          }
+        },
+
+        async loadActions() {
+          this.actions.loading = true;
+          try {
+            await this.loadConnectors();
+            const res = await apiFetch('/api/actions');
+            if (res?.ok) { const d = await res.json(); this.actions.list = d.data || d.actions || []; }
+          } catch (e) { console.error('Load actions failed', e); }
+          finally { this.actions.loading = false; }
+        },
+
+        openActionModal(action = null) {
+          if (action) {
+            this.actions.editingId = action.id;
+            this.actions.form = {
+              name: action.name || '',
+              type: action.type || 'MESSAGE_FORWARD',
+              connectorId: action.connectorId || '',
+              description: action.description || '',
+              configJson: JSON.stringify(action.config || {}, null, 2),
+              enabled: action.enabled !== false
+            };
+          } else {
+            this.actions.editingId = null;
+            this.actions.form = { name: '', type: 'MESSAGE_FORWARD', connectorId: '', description: '', configJson: this.getActionTemplates()['MESSAGE_FORWARD'], enabled: true };
+          }
+          this.actions.error = '';
+          this.actions.showModal = true;
+        },
+
+        async saveAction() {
+          this.actions.error = '';
+          if (!this.actions.form.name) { this.actions.error = 'Name required'; return; }
+          if (!this.actions.form.connectorId) { this.actions.error = 'Connector required'; return; }
+          let config;
+          try { config = JSON.parse(this.actions.form.configJson); }
+          catch (e) { this.actions.error = 'Invalid JSON config'; return; }
+          const body = {
+            name: this.actions.form.name,
+            type: this.actions.form.type,
+            connectorId: this.actions.form.connectorId,
+            description: this.actions.form.description,
+            config,
+            enabled: this.actions.form.enabled
+          };
+          const res = this.actions.editingId
+            ? await apiFetch(`/api/actions/${this.actions.editingId}`, { method: 'PUT', body: JSON.stringify(body) })
+            : await apiFetch('/api/actions', { method: 'POST', body: JSON.stringify(body) });
+          if (res?.ok) {
+            this.actions.showModal = false;
+            this.showToast('Action saved');
+            await this.loadActions();
+          } else {
+            const d = await res?.json();
+            this.actions.error = d?.error || 'Failed to save action';
+          }
+        },
+
+        async deleteAction(id) {
+          if (!confirm('Delete this action?')) return;
+          const res = await apiFetch(`/api/actions/${id}`, { method: 'DELETE' });
+          if (res?.ok) { this.showToast('Action deleted'); await this.loadActions(); }
+          else if (res?.status === 409) {
+            const d = await res.json();
+            const refs = d?.data?.referencedBy || [];
+            this.showToast(`Cannot delete: action referenced by rules: ${refs.join(', ')}`, 'error');
+          }
+          else { this.showToast('Failed to delete action', 'error'); }
+        },
+
+        async loadMetrics() {
+          try {
+            this.metricsError = null;
+            const res = await apiFetch('/api/metrics/summary');
+            if (res?.ok) {
+              const d = await res.json();
+              this.metricsSummary = d.data || d;
+              // Fetch timeseries for charts
+              try {
+                const tsRes = await apiFetch('/api/metrics/timeseries?query=mqtt_messages_published&start=' + Math.floor(Date.now()/1000 - 3600) + '&end=' + Math.floor(Date.now()/1000) + '&step=15s');
+                if (tsRes?.ok) {
+                  const tsData = await tsRes.json();
+                  const values = tsData?.data?.result?.[0]?.values || [];
+                  this.metricsTimeData = values.map(v => [new Date(v[0] * 1000), parseFloat(v[1])]);
+                }
+              } catch (e) { /* timeseries optional */ }
+              try {
+                const connRes = await apiFetch('/api/metrics/timeseries?query=mqtt_connections_active&start=' + Math.floor(Date.now()/1000 - 3600) + '&end=' + Math.floor(Date.now()/1000) + '&step=15s');
+                if (connRes?.ok) {
+                  const connData = await connRes.json();
+                  const values = connData?.data?.result?.[0]?.values || [];
+                  this.metricsConnTimeData = values.map(v => [new Date(v[0] * 1000), parseFloat(v[1])]);
+                }
+              } catch (e) { /* timeseries optional */ }
+            } else {
+              this.metricsError = 'Prometheus metrics unavailable — check configuration';
+              this.metricsSummary = null;
+            }
+          } catch (e) {
+            this.metricsError = 'Failed to connect to metrics service';
+            this.metricsSummary = null;
+          }
+        },
+
+        initCharts() {
+          const msgData = this.metricsTimeData || [];
+          this.initChart('chart-msg-rate', buildLineChart('Message Rate', msgData));
+
+          const connData = this.metricsConnTimeData || [];
+          this.initChart('chart-connections', buildLineChart('Connections', connData));
+
+          const s = this.metricsSummary || {};
+          this.initChart('chart-summary', {
+            backgroundColor: 'transparent',
+            tooltip: { trigger: 'axis', backgroundColor: '#1e2130', borderColor: '#2a2d3e', textStyle: { color: '#cbd5e1', fontSize: 12 } },
+            grid: { top: 10, right: 10, bottom: 30, left: 100 },
+            xAxis: { type: 'value', axisLabel: { color: '#475569', fontSize: 11 }, splitLine: { lineStyle: { color: '#2a2d3e', type: 'dashed' } } },
+            yAxis: { type: 'category', data: ['Messages', 'Connections', 'Subscriptions', 'Rules', 'Actions'], axisLabel: { color: '#94a3b8', fontSize: 12 }, axisLine: { show: false }, axisTick: { show: false } },
+            series: [{ type: 'bar', data: [s.messagesPublished || 0, s.connections || 0, s.subscriptionsActive || 0, s.rulesEvaluated || 0, s.actionsExecuted || 0], barMaxWidth: 24, itemStyle: { color: '#06b6d4', borderRadius: [0, 4, 4, 0] } }]
+          });
+        },
+
+        initChart(id, option) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (this.charts[id]) { this.charts[id].dispose(); }
+          const chart = echarts.init(el, 'dark');
+          chart.setOption(option);
+          this.charts[id] = chart;
+        },
+
+        logout() {
+          if (confirm('Sign out?')) {
+            localStorage.removeItem('taiyi_token');
+            localStorage.removeItem('taiyi_user');
+            window.location.href = '/dashboard/';
+          }
+        },
+
+        showToast(message, type = 'success') {
+          this.toast = { show: true, message, type };
+          setTimeout(() => { this.toast.show = false; }, 3000);
+        },
+
+        formatTime(ts) {
+          if (!ts) return '—';
+          const d = new Date(ts);
+          if (isNaN(d.getTime())) return '—';
+          const now = Date.now();
+          const diff = now - d.getTime();
+          if (diff < 60000) return 'Just now';
+          if (diff < 3600000) return `${Math.floor(diff/60000)}m ago`;
+          if (diff < 86400000) return `${Math.floor(diff/3600000)}h ago`;
+          return d.toLocaleDateString();
+        }
+      }
+    }
+
+    function debounce(fn, delay) {
+      let t;
+      return function(...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), delay); };
+    }
+
+    function buildLineChart(name, data) {
+      return {
+        backgroundColor: 'transparent',
+        tooltip: { trigger: 'axis', backgroundColor: '#1e2130', borderColor: '#2a2d3e', textStyle: { color: '#cbd5e1', fontSize: 12 } },
+        grid: { top: 10, right: 10, bottom: 30, left: 45 },
+        xAxis: {
+          type: 'time',
+          axisLine: { lineStyle: { color: '#2a2d3e' } },
+          axisLabel: { color: '#475569', fontSize: 11, formatter: v => { const d = new Date(v); return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`; } },
+          splitLine: { show: false }
+        },
+        yAxis: {
+          type: 'value',
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: '#475569', fontSize: 11 },
+          splitLine: { lineStyle: { color: '#2a2d3e', type: 'dashed' } }
+        },
+        series: [{
+          name,
+          type: 'line',
+          data,
+          smooth: true,
+          showSymbol: false,
+          lineStyle: { color: '#06b6d4', width: 2 },
+          areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(6,182,212,0.2)' }, { offset: 1, color: 'rgba(6,182,212,0)' }] } }
+        }]
+      };
+    }
+
+  </script>
+</body>
+</html>

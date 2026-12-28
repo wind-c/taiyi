@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: taiyi-mqtt-service
+  namespace: taiyi-mqtt
+  labels:
+    app: taiyi-mqtt-broker
+  annotations:
+    traefik.ingress.kubernetes.io/service.serversscheme: https
+    traefik.ingress.kubernetes.io/service.serverstransport: taiyi-mqtt_taiyi-backend@kubernetescrd
+spec:
+  type: LoadBalancer
+  ports:
+    - name: mqtt-tcp
+      port: 1883
+      targetPort: 1883
+      protocol: TCP
+    - name: mqtt-ws
+      port: 8883
+      targetPort: 8883
+      protocol: TCP
+    - name: http-api
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: taiyi-mqtt-broker
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taiyi-metrics-service
+  namespace: taiyi-mqtt
+  labels:
+    app: taiyi-mqtt-broker
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9090"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  ports:
+    - name: metrics
+      port: 9090
+      targetPort: 9090
+      protocol: TCP
+  selector:
+    app: taiyi-mqtt-broker
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taiyi-cluster-service
+  namespace: taiyi-mqtt
+  labels:
+    app: taiyi-mqtt-broker
+spec:
+  type: ClusterIP
+  clusterIP: None  # Headless service for cluster discovery
+  publishNotReadyAddresses: true
+  ports:
+    - name: ignite-disc
+      port: 47500
+      targetPort: 47500
+      protocol: TCP
+    - name: ignite-comm
+      port: 47100
+      targetPort: 47100
+      protocol: TCP
+    - name: eventbus
+      port: 5701
+      targetPort: 5701
+      protocol: TCP
+  selector:
+    app: taiyi-mqtt-broker

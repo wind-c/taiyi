@@ -1,0 +1,7 @@
+# Taiyi 外部权威配置：链路追踪参数。
+tracing:
+  enabled: false
+  serviceName: "taiyi-mqtt-broker"
+  endpoint: "${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4317}"
+  sampleRate: 1.0
+  headers: {}

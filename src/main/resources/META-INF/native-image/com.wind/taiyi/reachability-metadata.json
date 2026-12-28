@@ -1,0 +1,8451 @@
+{
+  "reflection": [
+    {
+      "type": "boolean[]"
+    },
+    {
+      "type": "byte[]",
+      "serializable": true
+    },
+    {
+      "type": "ch.qos.logback.classic.AsyncAppender",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "setIncludeCallerData",
+          "parameterTypes": [
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.classic.encoder.PatternLayoutEncoder",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.classic.joran.SerializedModelConfigurator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.classic.spi.LogbackServiceProvider"
+    },
+    {
+      "type": "ch.qos.logback.classic.util.DefaultJoranConfigurator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.AsyncAppenderBase",
+      "methods": [
+        {
+          "name": "setDiscardingThreshold",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setNeverBlock",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setQueueSize",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.ConsoleAppender",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.FileAppender"
+    },
+    {
+      "type": "ch.qos.logback.core.OutputStreamAppender",
+      "methods": [
+        {
+          "name": "setEncoder",
+          "parameterTypes": [
+            "ch.qos.logback.core.encoder.Encoder"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.encoder.Encoder"
+    },
+    {
+      "type": "ch.qos.logback.core.encoder.LayoutWrappingEncoder",
+      "methods": [
+        {
+          "name": "setParent",
+          "parameterTypes": [
+            "ch.qos.logback.core.spi.ContextAware"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.pattern.PatternLayoutEncoderBase",
+      "methods": [
+        {
+          "name": "setPattern",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.rolling.RollingFileAppender",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "setFile",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRollingPolicy",
+          "parameterTypes": [
+            "ch.qos.logback.core.rolling.RollingPolicy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.rolling.RollingPolicy"
+    },
+    {
+      "type": "ch.qos.logback.core.rolling.RollingPolicyBase",
+      "methods": [
+        {
+          "name": "setFileNamePattern",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setParent",
+          "parameterTypes": [
+            "ch.qos.logback.core.FileAppender"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "setMaxFileSize",
+          "parameterTypes": [
+            "ch.qos.logback.core.util.FileSize"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.rolling.TimeBasedRollingPolicy",
+      "methods": [
+        {
+          "name": "setCleanHistoryOnStart",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setMaxHistory",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setTotalSizeCap",
+          "parameterTypes": [
+            "ch.qos.logback.core.util.FileSize"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ch.qos.logback.core.spi.ContextAware"
+    },
+    {
+      "type": "ch.qos.logback.core.util.FileSize",
+      "methods": [
+        {
+          "name": "valueOf",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "char[]"
+    },
+    {
+      "type": "com.fasterxml.jackson.databind.deser.Deserializers[]"
+    },
+    {
+      "type": "com.fasterxml.jackson.databind.ext.Java7SupportImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.fasterxml.jackson.databind.ser.Serializers[]"
+    },
+    {
+      "type": "com.googlecode.aviator.runtime.module.IoModule",
+      "methods": [
+        {
+          "name": "close",
+          "parameterTypes": [
+            "java.io.Closeable"
+          ]
+        },
+        {
+          "name": "delete",
+          "parameterTypes": [
+            "java.io.File"
+          ]
+        },
+        {
+          "name": "exists",
+          "parameterTypes": [
+            "java.io.File"
+          ]
+        },
+        {
+          "name": "file",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "files",
+          "parameterTypes": [
+            "java.io.File"
+          ]
+        },
+        {
+          "name": "outputStream",
+          "parameterTypes": [
+            "java.io.File"
+          ]
+        },
+        {
+          "name": "resource",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.googlecode.concurrentlinkedhashmap.ConcurrentHashMapV8",
+      "fields": [
+        {
+          "name": "baseCount"
+        },
+        {
+          "name": "cellsBusy"
+        },
+        {
+          "name": "sizeCtl"
+        },
+        {
+          "name": "transferIndex"
+        },
+        {
+          "name": "transferOrigin"
+        }
+      ]
+    },
+    {
+      "type": "com.googlecode.concurrentlinkedhashmap.ConcurrentHashMapV8$CounterCell",
+      "fields": [
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "type": "com.ibm.icu.text.Collator"
+    },
+    {
+      "type": "com.jcraft.jzlib.JZlib"
+    },
+    {
+      "type": "com.mysql.cj.jdbc.AbandonedConnectionCleanupThread"
+    },
+    {
+      "type": "com.mysql.cj.jdbc.Driver"
+    },
+    {
+      "type": "com.sun.crypto.provider.AESCipher$General",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.ARCFOURCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.ChaCha20Cipher$ChaCha20Poly1305",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.DESCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.DESedeCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.GaloisCounterMode$AESGCM",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HmacCore$HmacSHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.management.GarbageCollectorMXBean"
+    },
+    {
+      "type": "com.sun.management.GcInfo"
+    },
+    {
+      "type": "com.sun.management.HotSpotDiagnosticMXBean"
+    },
+    {
+      "type": "com.sun.management.OperatingSystemMXBean",
+      "methods": [
+        {
+          "name": "getTotalPhysicalMemorySize",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.management.ThreadMXBean"
+    },
+    {
+      "type": "com.sun.management.VMOption"
+    },
+    {
+      "type": "com.sun.management.internal.DiagnosticCommandArgumentInfo",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "boolean",
+            "boolean",
+            "boolean",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.sun.management.internal.DiagnosticCommandArgumentInfo[]"
+    },
+    {
+      "type": "com.sun.management.internal.DiagnosticCommandInfo",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "boolean",
+            "java.util.List"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.sun.management.internal.DiagnosticCommandInfo[]"
+    },
+    {
+      "type": "com.sun.management.internal.GarbageCollectorExtImpl"
+    },
+    {
+      "type": "com.sun.management.internal.HotSpotAOTCacheImpl"
+    },
+    {
+      "type": "com.sun.management.internal.HotSpotDiagnostic"
+    },
+    {
+      "type": "com.sun.management.internal.HotSpotThreadImpl"
+    },
+    {
+      "type": "com.sun.management.internal.OperatingSystemImpl"
+    },
+    {
+      "type": "com.sun.management.internal.VirtualThreadSchedulerImpls$VirtualThreadSchedulerImpl"
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.codec.JsonPublishMessage",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "isDup"
+        },
+        {
+          "name": "isRetain"
+        },
+        {
+          "name": "messageId"
+        },
+        {
+          "name": "payload"
+        },
+        {
+          "name": "properties"
+        },
+        {
+          "name": "qosLevel"
+        },
+        {
+          "name": "topicName"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.common.InflightStatus"
+    },
+    {
+      "type": "com.wind.taiyi.common.MqttInboundFlowControl$1"
+    },
+    {
+      "type": "com.wind.taiyi.common.PublicationExtensions",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "handlerPlan"
+        },
+        {
+          "name": "metadataJson"
+        },
+        {
+          "name": "schemaVersion"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AdvertisedEndpointsConfig",
+      "methods": [
+        {
+          "name": "getApiPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMqttTcpPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMqttWsPort",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AllVerticleConfig",
+      "methods": [
+        {
+          "name": "getApi",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConnection",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMain",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRemote",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRules",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSharding",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.ApiConfig",
+      "methods": [
+        {
+          "name": "getConnectorTestPolicy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCors",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJwt",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRateLimit",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSsl",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AppendersConfig",
+      "methods": [
+        {
+          "name": "getAsync",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConsole",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFile",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AsyncAppenderConfig",
+      "methods": [
+        {
+          "name": "getDiscardingThreshold",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncludeCallerData",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNeverBlock",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueueSize",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AuthProviderConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.AuthRuleConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.AuthenticationConfig",
+      "methods": [
+        {
+          "name": "getProviders",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.AuthorizationConfig",
+      "methods": [
+        {
+          "name": "getDefaultPolicy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRules",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.BlockingTasksConfig",
+      "methods": [
+        {
+          "name": "getMaxConcurrent",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxQueued",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.CacheConfig",
+      "methods": [
+        {
+          "name": "getAtomicityMode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBackups",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCacheMode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEvictionPolicy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExpiryPolicy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIndexedTypes",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStatisticsEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWriteSynchronizationMode",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.CacheConfigurations",
+      "methods": [
+        {
+          "name": "getActionConfigs",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClients",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConnectorConfigs",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInflightMessages",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLoginAuth",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOwnedSessions",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPublishAcl",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetainedMessages",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRules",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSessions",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubscribeAcl",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubscriptions",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.ClusterConfig",
+      "methods": [
+        {
+          "name": "getClusterManager",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClusterMode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHa",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHaGroup",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNodeId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQuorumSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSharding",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.CommunicationSpi",
+      "methods": [
+        {
+          "name": "getMessageQueueLimit",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSlowClientQueueLimit",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.ConnectorTestPolicyConfig",
+      "methods": [
+        {
+          "name": "getAllowPrivateNetworks",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAllowedHosts",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.ConsoleAppenderConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPattern",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.CorsConfig",
+      "methods": [
+        {
+          "name": "getAllowCredentials",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAllowedHeaders",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAllowedMethods",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAllowedOrigins",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxAge",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.DataRegionConfig",
+      "methods": [
+        {
+          "name": "getInitialSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMetricsEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPersistenceEnabled",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.DataStorageConfig",
+      "methods": [
+        {
+          "name": "getDefaultDataRegionConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxWalArchiveSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWalMode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWalSegmentSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWalSegments",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.DatabaseConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxPoolSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPassword",
+          "parameterTypes": []
+        },
+        {
+          "name": "getType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUrl",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUsername",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.DiscoverySpi",
+      "methods": [
+        {
+          "name": "getIpAddresses",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMulticastGroup",
+          "parameterTypes": []
+        },
+        {
+          "name": "getType",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.EventBusConfig",
+      "methods": [
+        {
+          "name": "getClusterPublicHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClusterPublicPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getReceiveBufferSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSendBufferSize",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.EvictionPolicyConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.ExpiryPolicyConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.ExporterConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.FileAppenderConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxFileSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxHistory",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPattern",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTotalSizeCap",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.HealthConfig",
+      "methods": [
+        {
+          "name": "getCacheSeconds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDetailedOutput",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getReadyPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTimeoutMs",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.HttpRateLimitConfig",
+      "methods": [
+        {
+          "name": "getBurstSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRequestsPerSecond",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.IgniteConfig",
+      "methods": [
+        {
+          "name": "getAuthenticationEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCacheConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClientMode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCommunicationSpi",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDataStorageConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDiscoverySpi",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInstanceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMetricsLogFrequency",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPeerClassLoadingEnabled",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.IndexedTypeConfig"
+    },
+    {
+      "type": "com.wind.taiyi.config.IntegrationsConfig",
+      "methods": [
+        {
+          "name": "getDatabase",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKafka",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRedis",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.JwtConfig",
+      "methods": [
+        {
+          "name": "getAlgorithm",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAudience",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExpirationTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIssuer",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSecret",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.KafkaConfig",
+      "methods": [
+        {
+          "name": "getBootstrapServers",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTopics",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.KafkaTopicsConfig",
+      "methods": [
+        {
+          "name": "getAlerts",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSensorData",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.LogLevelConfig",
+      "methods": [
+        {
+          "name": "getCamel",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIgnite",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMicrometer",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRoot",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaiyiPackage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVertx",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.LoggingConfig",
+      "methods": [
+        {
+          "name": "getAppenders",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLevel",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.MetricsConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExporters",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRegistries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTags",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.MqttAuthConfig",
+      "methods": [
+        {
+          "name": "getAuthentication",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAuthorization",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.MqttServerConfig",
+      "methods": [
+        {
+          "name": "getAllowAnonymous",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCheckAuthorization",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConnectionTimeout",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKeepAliveTimeout",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxClientIdLength",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxConnections",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxMessageSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxReceivePending",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxTopicAlias",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRateLimit",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubscriptionQuota",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTcp",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWebsocket",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.OwnedSessionCacheConfigurations",
+      "methods": [
+        {
+          "name": "getCleanup",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHeaders",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInflight",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxOutboundBytesPerSession",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPublicationCapacity",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPublications",
+          "parameterTypes": []
+        },
+        {
+          "name": "getReceipts",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubscriptions",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.PublicationCapacityConfig",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "maxCompletedWillMarkers"
+        },
+        {
+          "name": "maxDeliveryPlanBytes"
+        },
+        {
+          "name": "maxDeliveryTargetSlots"
+        },
+        {
+          "name": "maxPendingBytes"
+        },
+        {
+          "name": "maxPendingPublications"
+        },
+        {
+          "name": "maxReceiptSlots"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getMaxCompletedWillMarkers",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxDeliveryPlanBytes",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxDeliveryTargetSlots",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxPendingBytes",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxPendingPublications",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxReceiptSlots",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.RateLimitConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxMessagesPerSecond",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRejectThreshold",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.RedisConfig",
+      "methods": [
+        {
+          "name": "getDatabase",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxPoolSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPassword",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.Sharding",
+      "methods": [
+        {
+          "name": "getShardKeyLevels",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVirtualNodeCount",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.SslConfig",
+      "methods": [
+        {
+          "name": "getClientAuth",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabledCipherSuites",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEnabledProtocols",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKeyStore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKeyStorePassword",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTrustStore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTrustStorePassword",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.StorageLimits",
+      "fields": [
+        {
+          "name": "actionConfigsMaxEntries"
+        },
+        {
+          "name": "connectorConfigsMaxEntries"
+        },
+        {
+          "name": "publishAclMaxEntries"
+        },
+        {
+          "name": "retainedMessagesMaxBytes"
+        },
+        {
+          "name": "retainedMessagesMaxEntries"
+        },
+        {
+          "name": "rulesMaxEntries"
+        },
+        {
+          "name": "subscribeAclMaxEntries"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActionConfigsMaxEntries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConnectorConfigsMaxEntries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPublishAclMaxEntries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetainedMessagesMaxBytes",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetainedMessagesMaxEntries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRulesMaxEntries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubscribeAclMaxEntries",
+          "parameterTypes": []
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.config.TaiyiConfig",
+      "methods": [
+        {
+          "name": "getAdvertisedEndpoints",
+          "parameterTypes": []
+        },
+        {
+          "name": "getApi",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHealth",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIgniteCluster",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIgniteStandalone",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIntegrations",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLogging",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMetrics",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMqtt",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSecurity",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStorageLimits",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTracing",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVerticles",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVertx",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.TcpConfig",
+      "methods": [
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getReceiveBufferSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSendBufferSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSsl",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.TracingConfig",
+      "methods": [
+        {
+          "name": "getEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEndpoint",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHeaders",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSampleRate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getServiceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.VerticleConfig",
+      "methods": [
+        {
+          "name": "getHa",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInstances",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxInFlight",
+          "parameterTypes": []
+        },
+        {
+          "name": "getThreadingModel",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkerPoolSize",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.VertxConfig",
+      "methods": [
+        {
+          "name": "getBlockingTasks",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCluster",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventBus",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventLoopPoolSize",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxEventLoopExecuteTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxWorkerExecuteTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPreferNativeTransport",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStorageType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkerPoolSize",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.config.WebSocketConfig",
+      "methods": [
+        {
+          "name": "getHost",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPort",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSsl",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ClientRecord",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "createdAt"
+        },
+        {
+          "name": "deviceModel"
+        },
+        {
+          "name": "deviceType"
+        },
+        {
+          "name": "firmwareVersion"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "isConnected"
+        },
+        {
+          "name": "lastLeavedAt"
+        },
+        {
+          "name": "lastLoginAt"
+        },
+        {
+          "name": "nodeId"
+        },
+        {
+          "name": "sessionOwner"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.InboundQos2Receipt",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "exchangeId"
+        },
+        {
+          "name": "extensions"
+        },
+        {
+          "name": "packetId"
+        },
+        {
+          "name": "publication"
+        },
+        {
+          "name": "receivedAtMillis"
+        },
+        {
+          "name": "releasedAtMillis"
+        },
+        {
+          "name": "reservedPublicationBytes"
+        },
+        {
+          "name": "sourceOwner"
+        },
+        {
+          "name": "state"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.InboundQos2State"
+    },
+    {
+      "type": "com.wind.taiyi.storage.InflightDirection"
+    },
+    {
+      "type": "com.wind.taiyi.storage.LoginAuthRecord",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "createdAt"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "isActive"
+        },
+        {
+          "name": "lastLoginAt"
+        },
+        {
+          "name": "password"
+        },
+        {
+          "name": "roles"
+        },
+        {
+          "name": "username"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.PublicationDeliveryIdentity",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "publicationId"
+        },
+        {
+          "name": "targetClientId"
+        },
+        {
+          "name": "targetSessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.PublicationDeliveryTarget",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "effectiveQos"
+        },
+        {
+          "name": "isRetain"
+        },
+        {
+          "name": "sessionId"
+        },
+        {
+          "name": "subscriptionIdentifiers"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.PublicationSource$Qos2",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "exchangeId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.PublicationSource$Will",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "willId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.PublishAclRule",
+      "fields": [
+        {
+          "name": "allowed"
+        },
+        {
+          "name": "createdAt"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SessionConnectClaim",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "claimId"
+        },
+        {
+          "name": "deadlineAtMillis"
+        },
+        {
+          "name": "predecessor"
+        },
+        {
+          "name": "request"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SessionConnectRequest",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "cleanStart"
+        },
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "connectionId"
+        },
+        {
+          "name": "expiryIntervalSeconds"
+        },
+        {
+          "name": "nodeBootId"
+        },
+        {
+          "name": "nodeId"
+        },
+        {
+          "name": "protocolVersion"
+        },
+        {
+          "name": "will"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SessionOwner",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "connectionId"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "nodeBootId"
+        },
+        {
+          "name": "nodeId"
+        },
+        {
+          "name": "sessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SessionTerminationCause"
+    },
+    {
+      "type": "com.wind.taiyi.storage.SessionWillSpec",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "delayIntervalSeconds"
+        },
+        {
+          "name": "publication"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SubscribeAclRule",
+      "fields": [
+        {
+          "name": "allowed"
+        },
+        {
+          "name": "createdAt"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.SubscriptionRecord",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "createdAt"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "noLocal"
+        },
+        {
+          "name": "nodeId"
+        },
+        {
+          "name": "qos"
+        },
+        {
+          "name": "retainAsPublished"
+        },
+        {
+          "name": "retainHandling"
+        },
+        {
+          "name": "sessionOwner"
+        },
+        {
+          "name": "shardKey"
+        },
+        {
+          "name": "subscriptionIdentifier"
+        },
+        {
+          "name": "topicFilter"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.WillPublicationState"
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.CacheEventListener"
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.IgniteRetainedMessageStorage$RetainedExpiryCandidate",
+      "fields": [
+        {
+          "name": "propertiesJson"
+        },
+        {
+          "name": "timestamp"
+        },
+        {
+          "name": "topic"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.IgniteRetainedMessageStorage$RetainedExpiryProjection",
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.InflightKey",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "direction"
+        },
+        {
+          "name": "packetId"
+        },
+        {
+          "name": "sessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PacketIdBitSet",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "words"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationCandidate",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "completedAtMillis"
+        },
+        {
+          "name": "dueAtMillis"
+        },
+        {
+          "name": "key"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationDeliveryEntry",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "accepted"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationEntry",
+      "serializable": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationKey",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "deliveryIdentity"
+        },
+        {
+          "name": "publicationId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationProjection",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationQueue",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "headId"
+        },
+        {
+          "name": "tailId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationQueueNode",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "nextId"
+        },
+        {
+          "name": "previousId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationQuotaBucket",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "completedWillMarkers"
+        },
+        {
+          "name": "deliveryPlanBytes"
+        },
+        {
+          "name": "deliveryTargetSlots"
+        },
+        {
+          "name": "pendingBytes"
+        },
+        {
+          "name": "pendingPublications"
+        },
+        {
+          "name": "receiptSlots"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.PublicationQuotaConfiguration",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "capacity"
+        },
+        {
+          "name": "maxOutboundBytesPerSession"
+        },
+        {
+          "name": "writerVersion"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.QuotaControl",
+      "fields": [
+        {
+          "name": "limits"
+        },
+        {
+          "name": "retainedChargeVersion"
+        },
+        {
+          "name": "writerVersion"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.QuotaCounter",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "usedBytes"
+        },
+        {
+          "name": "usedEntries"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.ReceiptKey",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "packetId"
+        },
+        {
+          "name": "sessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.ReleasedReceiptCandidate",
+      "fields": [
+        {
+          "name": "exchangeId"
+        },
+        {
+          "name": "key"
+        },
+        {
+          "name": "releasedAtMillis"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.ReleasedReceiptProjection",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.RetainedMessageRecord",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "isRetain"
+        },
+        {
+          "name": "level0"
+        },
+        {
+          "name": "level1"
+        },
+        {
+          "name": "level2"
+        },
+        {
+          "name": "level3"
+        },
+        {
+          "name": "level4"
+        },
+        {
+          "name": "level5"
+        },
+        {
+          "name": "level6"
+        },
+        {
+          "name": "level7"
+        },
+        {
+          "name": "levelCount"
+        },
+        {
+          "name": "payload"
+        },
+        {
+          "name": "propertiesJson"
+        },
+        {
+          "name": "qosLevel"
+        },
+        {
+          "name": "timestamp"
+        },
+        {
+          "name": "topic"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SerializableInflightMessage",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "actualTopic"
+        },
+        {
+          "name": "createdAt"
+        },
+        {
+          "name": "deliveryIdentity"
+        },
+        {
+          "name": "effectiveQos"
+        },
+        {
+          "name": "expiresAtMillis"
+        },
+        {
+          "name": "expiryInterval"
+        },
+        {
+          "name": "lastSendAt"
+        },
+        {
+          "name": "message"
+        },
+        {
+          "name": "messageId"
+        },
+        {
+          "name": "retryCount"
+        },
+        {
+          "name": "status"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionChildren",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "inboundPacketIds"
+        },
+        {
+          "name": "outboundPacketIds"
+        },
+        {
+          "name": "receiptPacketIds"
+        },
+        {
+          "name": "subscriptionFilters"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionCleanupProjection",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionConnectionState"
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionDiscoverySpi"
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionExpiryCandidate",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "closed"
+        },
+        {
+          "name": "expiresAtMillis"
+        },
+        {
+          "name": "owner"
+        },
+        {
+          "name": "pendingClaimId"
+        },
+        {
+          "name": "pendingDeadlineAtMillis"
+        },
+        {
+          "name": "retired"
+        },
+        {
+          "name": "sessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionExpiryProjection",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ],
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionHeader",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientRecord"
+        },
+        {
+          "name": "closedAtMillis"
+        },
+        {
+          "name": "expiresAtMillis"
+        },
+        {
+          "name": "expiryIntervalSeconds"
+        },
+        {
+          "name": "handoffConfirmationId"
+        },
+        {
+          "name": "importReceipt"
+        },
+        {
+          "name": "inboundPacketIds"
+        },
+        {
+          "name": "outboundBytes"
+        },
+        {
+          "name": "outboundPacketIds"
+        },
+        {
+          "name": "owner"
+        },
+        {
+          "name": "ownerFailureConfirmationId"
+        },
+        {
+          "name": "pending"
+        },
+        {
+          "name": "pendingWillReservedBytes"
+        },
+        {
+          "name": "protocolVersion"
+        },
+        {
+          "name": "receiptPacketIds"
+        },
+        {
+          "name": "retired"
+        },
+        {
+          "name": "sessionId"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "subscriptionFilters"
+        },
+        {
+          "name": "terminationCause"
+        },
+        {
+          "name": "willId"
+        },
+        {
+          "name": "writerVersion"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SessionKey",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "sessionId"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.StoredPublication",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "attempt"
+        },
+        {
+          "name": "claimId"
+        },
+        {
+          "name": "completedAtMillis"
+        },
+        {
+          "name": "deliveryPlans"
+        },
+        {
+          "name": "expiryStartedAtMillis"
+        },
+        {
+          "name": "extensions"
+        },
+        {
+          "name": "firstPublishedAtMillis"
+        },
+        {
+          "name": "lastFailureAtMillis"
+        },
+        {
+          "name": "leaseUntilMillis"
+        },
+        {
+          "name": "nextAttemptAtMillis"
+        },
+        {
+          "name": "publication"
+        },
+        {
+          "name": "publicationId"
+        },
+        {
+          "name": "reservedDeliveryPlanBytes"
+        },
+        {
+          "name": "reservedPublicationBytes"
+        },
+        {
+          "name": "retainedApplied"
+        },
+        {
+          "name": "scheduledAtMillis"
+        },
+        {
+          "name": "source"
+        },
+        {
+          "name": "sourceOwner"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "willLifecycle"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.SubscriptionKey",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "clientId"
+        },
+        {
+          "name": "sessionId"
+        },
+        {
+          "name": "topicFilter"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.storage.ignite.WillLifecycle",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "closedAtMillis"
+        },
+        {
+          "name": "delayIntervalSeconds"
+        },
+        {
+          "name": "sessionExpiresAtMillis"
+        },
+        {
+          "name": "terminationCause"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.api.ApiServerVerticle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.maintain.SessionMaintainVerticle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.BaseConfig",
+      "fields": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "name"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.RuleEngineVerticle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.action.ActionConfig",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "actionParams"
+        },
+        {
+          "name": "connectorId"
+        },
+        {
+          "name": "enabled"
+        },
+        {
+          "name": "executionMode"
+        },
+        {
+          "name": "retry"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.action.ActionType"
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.action.ExecutionMode"
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.action.RetryConfig",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "delayMultiplier"
+        },
+        {
+          "name": "initialDelayMs"
+        },
+        {
+          "name": "maxAttempts"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.connector.ConnectorConfig",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "configParams"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.connector.ConnectorType"
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.rule.EventType"
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.rule.RuleConditionType"
+    },
+    {
+      "type": "com.wind.taiyi.verticles.ruleengine.rule.RuleConfig",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "actionIds"
+        },
+        {
+          "name": "conditionType"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "enabled"
+        },
+        {
+          "name": "eventType"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "priority"
+        },
+        {
+          "name": "ruleId"
+        },
+        {
+          "name": "script"
+        },
+        {
+          "name": "topicFilter"
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.sharding.SubscriptionShardingVerticle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.wind.taiyi.verticles.transport.ConnectionVerticle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "double"
+    },
+    {
+      "type": "double[]"
+    },
+    {
+      "type": "float[]"
+    },
+    {
+      "type": "int[]"
+    },
+    {
+      "type": "io.netty.bootstrap.ServerBootstrap$1"
+    },
+    {
+      "type": "io.netty.bootstrap.ServerBootstrap$ServerBootstrapAcceptor"
+    },
+    {
+      "type": "io.netty.buffer.AbstractByteBufAllocator"
+    },
+    {
+      "type": "io.netty.buffer.AdaptivePoolingAllocator$Magazine"
+    },
+    {
+      "type": "io.netty.buffer.AdaptivePoolingAllocator$SizeClassedChunk"
+    },
+    {
+      "type": "io.netty.channel.AbstractChannelHandlerContext"
+    },
+    {
+      "type": "io.netty.channel.ChannelOutboundBuffer"
+    },
+    {
+      "type": "io.netty.channel.DefaultChannelConfig"
+    },
+    {
+      "type": "io.netty.channel.DefaultChannelPipeline"
+    },
+    {
+      "type": "io.netty.channel.DefaultChannelPipeline$HeadContext"
+    },
+    {
+      "type": "io.netty.channel.DefaultChannelPipeline$TailContext"
+    },
+    {
+      "type": "io.netty.channel.DefaultFileRegion"
+    },
+    {
+      "type": "io.netty.channel.epoll.NativeDatagramPacketArray$NativeDatagramPacket"
+    },
+    {
+      "type": "io.netty.channel.unix.PeerCredentials"
+    },
+    {
+      "type": "io.netty.handler.codec.dns.DatagramDnsQueryEncoder"
+    },
+    {
+      "type": "io.netty.handler.codec.haproxy.HAProxyMessageDecoder"
+    },
+    {
+      "type": "io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler"
+    },
+    {
+      "type": "io.netty.handler.codec.mqtt.MqttDecoder"
+    },
+    {
+      "type": "io.netty.handler.codec.mqtt.MqttEncoder"
+    },
+    {
+      "type": "io.netty.handler.codec.mqtt.MqttQoS"
+    },
+    {
+      "type": "io.netty.handler.timeout.IdleStateHandler"
+    },
+    {
+      "type": "io.netty.resolver.dns.Cache$Entries"
+    },
+    {
+      "type": "io.netty.resolver.dns.DnsNameResolver$2"
+    },
+    {
+      "type": "io.netty.resolver.dns.DnsNameResolver$3"
+    },
+    {
+      "type": "io.netty.resolver.dns.DnsNameResolver$DnsResponseHandler"
+    },
+    {
+      "type": "io.netty.util.DefaultAttributeMap"
+    },
+    {
+      "type": "io.netty.util.DefaultAttributeMap$DefaultAttribute"
+    },
+    {
+      "type": "io.netty.util.Recycler$DefaultHandle"
+    },
+    {
+      "type": "io.netty.util.ReferenceCountUtil"
+    },
+    {
+      "type": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap",
+      "methods": [
+        {
+          "name": "acquireFenceFallback",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap$Index"
+    },
+    {
+      "type": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap$Node"
+    },
+    {
+      "type": "io.netty.util.concurrent.DefaultPromise"
+    },
+    {
+      "type": "io.netty.util.concurrent.MpscIntQueue$MpscAtomicIntegerArrayQueue"
+    },
+    {
+      "type": "io.netty.util.concurrent.SingleThreadEventExecutor"
+    },
+    {
+      "type": "io.netty.util.internal.CleanerJava25$CleanableDirectBufferImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.AutoCloseable",
+            "java.nio.ByteBuffer",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.internal.RefCnt"
+    },
+    {
+      "type": "io.netty.util.internal.shaded.org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueColdProducerFields",
+      "fields": [
+        {
+          "name": "producerLimit"
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.internal.shaded.org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueConsumerFields",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.internal.shaded.org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueProducerFields",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.internal.shaded.org.jctools.queues.varhandle.MpmcVarHandleArrayQueueConsumerIndexField",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
+    },
+    {
+      "type": "io.netty.util.internal.shaded.org.jctools.queues.varhandle.MpmcVarHandleArrayQueueProducerIndexField",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.config.impl.spi.DirectoryConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.EnvVariablesConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.EventBusConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.FileConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.HttpConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.JsonConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.JsonProcessor"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.PropertiesConfigProcessor"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.RawProcessor"
+    },
+    {
+      "type": "io.vertx.config.impl.spi.SystemPropertiesConfigStoreFactory"
+    },
+    {
+      "type": "io.vertx.config.yaml.YamlProcessor"
+    },
+    {
+      "type": "io.vertx.core.ThreadingModel"
+    },
+    {
+      "type": "io.vertx.core.eventbus.impl.EventBusImpl"
+    },
+    {
+      "type": "io.vertx.core.http.impl.http1.VertxHttpRequestDecoder"
+    },
+    {
+      "type": "io.vertx.core.http.impl.http1.VertxHttpResponseEncoder"
+    },
+    {
+      "type": "io.vertx.core.http.impl.http2.codec.Http1xUpgradeToH2CHandler"
+    },
+    {
+      "type": "io.vertx.core.http.impl.tcp.HttpServerConnectionInitializer$1"
+    },
+    {
+      "type": "io.vertx.core.impl.VertxImpl$InternalTimerHandler",
+      "fields": [
+        {
+          "name": "disposed"
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.core.internal.concurrent.InboundMessageQueue"
+    },
+    {
+      "type": "io.vertx.core.json.JsonArray",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "list"
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.core.logging.SLF4JLogDelegateFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.core.net.impl.VertxHandler"
+    },
+    {
+      "type": "io.vertx.core.net.impl.tcp.ChannelProvider$2"
+    },
+    {
+      "type": "io.vertx.core.net.impl.tcp.ServerChannelLoadBalancer"
+    },
+    {
+      "type": "io.vertx.core.streams.impl.MessagePassingQueue$MpSc"
+    },
+    {
+      "type": "io.vertx.ext.web.impl.RoutingContextImplBase"
+    },
+    {
+      "type": "io.vertx.micrometer.MicrometerMetricsFactory"
+    },
+    {
+      "type": "io.vertx.mqtt.impl.MqttOutboundPacketLimit"
+    },
+    {
+      "type": "io.vertx.mqtt.impl.MqttPropertyGuard"
+    },
+    {
+      "type": "io.vertx.mqtt.impl.MqttServerConnection$1"
+    },
+    {
+      "type": "io.vertx.mqtt.impl.PathAwareMqttServer$1"
+    },
+    {
+      "type": "io.vertx.spi.cluster.ignite.IgniteClusterManager"
+    },
+    {
+      "type": "io.vertx.spi.cluster.ignite.impl.IgniteNodeInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.spi.cluster.ignite.impl.IgniteRegistrationInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.spi.cluster.ignite.impl.SubsMapHelper$AddRegistrationProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.spi.cluster.ignite.impl.SubsMapHelper$RemoveRegistrationProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.vertx.tracing.opentelemetry.OpenTelemetryTracingFactory"
+    },
+    {
+      "type": "java.beans.Introspector"
+    },
+    {
+      "type": "java.io.FileDescriptor"
+    },
+    {
+      "type": "java.io.ObjectInputStream$Caches"
+    },
+    {
+      "type": "java.io.Serializable"
+    },
+    {
+      "type": "java.lang.Boolean",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Byte",
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Character",
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Class",
+      "methods": [
+        {
+          "name": "getModule",
+          "parameterTypes": []
+        },
+        {
+          "name": "isRecord",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.ClassValue"
+    },
+    {
+      "type": "java.lang.Comparable"
+    },
+    {
+      "type": "java.lang.Deprecated"
+    },
+    {
+      "type": "java.lang.Double",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Enum",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.Exception",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.Float",
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Integer",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Iterable"
+    },
+    {
+      "type": "java.lang.Long",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Module",
+      "methods": [
+        {
+          "name": "isNativeAccessEnabled",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Number",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.Object"
+    },
+    {
+      "type": "java.lang.Object[]"
+    },
+    {
+      "type": "java.lang.ProcessHandle",
+      "methods": [
+        {
+          "name": "current",
+          "parameterTypes": []
+        },
+        {
+          "name": "pid",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Short",
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ],
+      "serializable": true
+    },
+    {
+      "type": "java.lang.StackTraceElement",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.StackTraceElement[]",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.String",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.String[]"
+    },
+    {
+      "type": "java.lang.Thread",
+      "methods": [
+        {
+          "name": "isVirtual",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Throwable",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.Void",
+      "fields": [
+        {
+          "name": "TYPE"
+        }
+      ]
+    },
+    {
+      "type": "java.lang.constant.Constable"
+    },
+    {
+      "type": "java.lang.constant.ConstantDesc"
+    },
+    {
+      "type": "java.lang.foreign.Arena",
+      "methods": [
+        {
+          "name": "ofShared",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.foreign.MemorySegment",
+      "methods": [
+        {
+          "name": "address",
+          "parameterTypes": []
+        },
+        {
+          "name": "asByteBuffer",
+          "parameterTypes": []
+        },
+        {
+          "name": "ofBuffer",
+          "parameterTypes": [
+            "java.nio.Buffer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.foreign.SegmentAllocator",
+      "methods": [
+        {
+          "name": "allocate",
+          "parameterTypes": [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.management.BufferPoolMXBean"
+    },
+    {
+      "type": "java.lang.management.ClassLoadingMXBean"
+    },
+    {
+      "type": "java.lang.management.CompilationMXBean"
+    },
+    {
+      "type": "java.lang.management.LockInfo"
+    },
+    {
+      "type": "java.lang.management.MemoryMXBean"
+    },
+    {
+      "type": "java.lang.management.MemoryManagerMXBean"
+    },
+    {
+      "type": "java.lang.management.MemoryPoolMXBean"
+    },
+    {
+      "type": "java.lang.management.MemoryUsage"
+    },
+    {
+      "type": "java.lang.management.MonitorInfo"
+    },
+    {
+      "type": "java.lang.management.PlatformLoggingMXBean"
+    },
+    {
+      "type": "java.lang.management.RuntimeMXBean"
+    },
+    {
+      "type": "java.lang.management.ThreadInfo"
+    },
+    {
+      "type": "java.lang.reflect.Field"
+    },
+    {
+      "type": "java.math.BigDecimal"
+    },
+    {
+      "type": "java.math.BigInteger"
+    },
+    {
+      "type": "java.net.UnixDomainSocketAddress",
+      "methods": [
+        {
+          "name": "getPath",
+          "parameterTypes": []
+        },
+        {
+          "name": "of",
+          "parameterTypes": [
+            "java.nio.file.Path"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.nio.Buffer",
+      "fields": [
+        {
+          "name": "address"
+        }
+      ]
+    },
+    {
+      "type": "java.nio.ByteBuffer",
+      "methods": [
+        {
+          "name": "alignedSlice",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "put",
+          "parameterTypes": [
+            "int",
+            "byte[]",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name": "put",
+          "parameterTypes": [
+            "int",
+            "java.nio.ByteBuffer",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name": "slice",
+          "parameterTypes": [
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.nio.DirectByteBuffer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "long",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.nio.channels.FileChannel"
+    },
+    {
+      "type": "java.nio.channels.spi.SelectorProvider"
+    },
+    {
+      "type": "java.security.AlgorithmParametersSpi"
+    },
+    {
+      "type": "java.security.KeyStoreSpi"
+    },
+    {
+      "type": "java.sql.Date"
+    },
+    {
+      "type": "java.sql.PseudoColumnUsage"
+    },
+    {
+      "type": "java.sql.Timestamp"
+    },
+    {
+      "type": "java.time.Instant"
+    },
+    {
+      "type": "java.time.LocalDate"
+    },
+    {
+      "type": "java.time.LocalDateTime"
+    },
+    {
+      "type": "java.time.LocalTime"
+    },
+    {
+      "type": "java.time.OffsetDateTime"
+    },
+    {
+      "type": "java.time.ZoneOffset"
+    },
+    {
+      "type": "java.util.AbstractCollection"
+    },
+    {
+      "type": "java.util.AbstractList"
+    },
+    {
+      "type": "java.util.AbstractMap"
+    },
+    {
+      "type": "java.util.AbstractSet"
+    },
+    {
+      "type": "java.util.ArrayList",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ]
+    },
+    {
+      "type": "java.util.Arrays",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "asList",
+          "parameterTypes": [
+            "java.lang.Object[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.util.Arrays$ArrayList",
+      "serializable": true
+    },
+    {
+      "type": "java.util.Collection"
+    },
+    {
+      "type": "java.util.Collections$EmptyList",
+      "serializable": true
+    },
+    {
+      "type": "java.util.Collections$EmptyMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.Collections$SingletonList"
+    },
+    {
+      "type": "java.util.Collections$SingletonMap",
+      "unsafeAllocated": true,
+      "serializable": true,
+      "fields": [
+        {
+          "name": "k"
+        },
+        {
+          "name": "serialVersionUID"
+        },
+        {
+          "name": "v"
+        }
+      ]
+    },
+    {
+      "type": "java.util.Collections$SingletonSet",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "element"
+        },
+        {
+          "name": "serialVersionUID"
+        }
+      ]
+    },
+    {
+      "type": "java.util.Collections$UnmodifiableCollection",
+      "serializable": true
+    },
+    {
+      "type": "java.util.Collections$UnmodifiableMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.Date"
+    },
+    {
+      "type": "java.util.HashMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.HashSet",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "map"
+        }
+      ]
+    },
+    {
+      "type": "java.util.LinkedHashMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.LinkedHashSet",
+      "serializable": true
+    },
+    {
+      "type": "java.util.LinkedList",
+      "serializable": true
+    },
+    {
+      "type": "java.util.List"
+    },
+    {
+      "type": "java.util.List<String>"
+    },
+    {
+      "type": "java.util.Map"
+    },
+    {
+      "type": "java.util.RandomAccess"
+    },
+    {
+      "type": "java.util.SplittableRandom",
+      "methods": [
+        {
+          "name": "nextBytes",
+          "parameterTypes": [
+            "byte[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.util.TreeMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.TreeSet"
+    },
+    {
+      "type": "java.util.UUID",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ]
+    },
+    {
+      "type": "java.util.concurrent.ConcurrentHashMap",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.ConcurrentHashMap$Segment",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.ConcurrentHashMap$Segment[]",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.ScheduledThreadPoolExecutor"
+    },
+    {
+      "type": "java.util.concurrent.locks.AbstractOwnableSynchronizer",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.locks.AbstractQueuedSynchronizer",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.locks.ReentrantLock",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.locks.ReentrantLock$NonfairSync",
+      "serializable": true
+    },
+    {
+      "type": "java.util.concurrent.locks.ReentrantLock$Sync",
+      "serializable": true
+    },
+    {
+      "type": "java.util.function.Supplier[]"
+    },
+    {
+      "type": "javax.cache.configuration.FactoryBuilder$SingletonFactory",
+      "serializable": true
+    },
+    {
+      "type": "javax.cache.configuration.MutableConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "javax.cache.expiry.EternalExpiryPolicy",
+      "serializable": true
+    },
+    {
+      "type": "javax.management.MBeanInfo"
+    },
+    {
+      "type": "javax.management.MBeanOperationInfo"
+    },
+    {
+      "type": "javax.management.MBeanServerBuilder",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "javax.management.ObjectName"
+    },
+    {
+      "type": "javax.management.StandardEmitterMBean"
+    },
+    {
+      "type": "javax.management.openmbean.CompositeData"
+    },
+    {
+      "type": "javax.management.openmbean.CompositeData[]"
+    },
+    {
+      "type": "javax.management.openmbean.OpenMBeanInfoSupport"
+    },
+    {
+      "type": "javax.management.openmbean.OpenMBeanOperationInfoSupport"
+    },
+    {
+      "type": "javax.management.openmbean.TabularData"
+    },
+    {
+      "type": "jdk.internal.loader.BuiltinClassLoader"
+    },
+    {
+      "type": "jdk.internal.loader.URLClassPath"
+    },
+    {
+      "type": "jdk.management.HotSpotAOTCacheMXBean"
+    },
+    {
+      "type": "jdk.management.VirtualThreadSchedulerMXBean"
+    },
+    {
+      "type": "jdk.management.jfr.ConfigurationInfo"
+    },
+    {
+      "type": "jdk.management.jfr.EventTypeInfo"
+    },
+    {
+      "type": "jdk.management.jfr.FlightRecorderMXBean"
+    },
+    {
+      "type": "jdk.management.jfr.FlightRecorderMXBeanImpl"
+    },
+    {
+      "type": "jdk.management.jfr.RecordingInfo"
+    },
+    {
+      "type": "jdk.management.jfr.SettingDescriptorInfo"
+    },
+    {
+      "type": "kotlin.SafePublicationLazyImpl"
+    },
+    {
+      "type": "kotlin.collections.EmptyList",
+      "unsafeAllocated": true,
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "readResolve",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "kotlin.collections.EmptyMap",
+      "unsafeAllocated": true,
+      "methods": [
+        {
+          "name": "readResolve",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "kotlin.collections.EmptySet",
+      "unsafeAllocated": true,
+      "methods": [
+        {
+          "name": "readResolve",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "kotlin.jvm.internal.DefaultConstructorMarker"
+    },
+    {
+      "type": "kotlin.reflect.jvm.internal.ReflectionFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "kotlinx.coroutines.AwaitAll"
+    },
+    {
+      "type": "kotlinx.coroutines.AwaitAll$AwaitAllNode"
+    },
+    {
+      "type": "kotlinx.coroutines.CancellableContinuationImpl"
+    },
+    {
+      "type": "kotlinx.coroutines.CancelledContinuation"
+    },
+    {
+      "type": "kotlinx.coroutines.CompletedExceptionally"
+    },
+    {
+      "type": "kotlinx.coroutines.DispatchedCoroutine"
+    },
+    {
+      "type": "kotlinx.coroutines.EventLoopImplBase"
+    },
+    {
+      "type": "kotlinx.coroutines.JobSupport"
+    },
+    {
+      "type": "kotlinx.coroutines.JobSupport$Finishing"
+    },
+    {
+      "type": "kotlinx.coroutines.channels.BufferedChannel"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.ConcurrentLinkedListNode"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.DispatchedContinuation"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LimitedDispatcher"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LockFreeLinkedListNode"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LockFreeTaskQueue"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LockFreeTaskQueueCore"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.Segment"
+    },
+    {
+      "type": "kotlinx.coroutines.scheduling.CoroutineScheduler"
+    },
+    {
+      "type": "kotlinx.coroutines.scheduling.CoroutineScheduler$Worker"
+    },
+    {
+      "type": "kotlinx.coroutines.scheduling.WorkQueue"
+    },
+    {
+      "type": "kotlinx.coroutines.sync.MutexImpl"
+    },
+    {
+      "type": "kotlinx.coroutines.sync.SemaphoreAndMutexImpl"
+    },
+    {
+      "type": "long[]"
+    },
+    {
+      "type": "org.apache.calcite.avatica.AvaticaJdbc41Factory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.calcite.avatica.remote.Driver"
+    },
+    {
+      "type": "org.apache.calcite.jdbc.CalciteJdbc41Factory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.calcite.jdbc.Driver"
+    },
+    {
+      "type": "org.apache.calcite.sql.fun.SqlStdOperatorTable",
+      "fields": [
+        {
+          "name": "ABS"
+        },
+        {
+          "name": "ACOS"
+        },
+        {
+          "name": "ALL_EQ"
+        },
+        {
+          "name": "ALL_GE"
+        },
+        {
+          "name": "ALL_GT"
+        },
+        {
+          "name": "ALL_LE"
+        },
+        {
+          "name": "ALL_LT"
+        },
+        {
+          "name": "ALL_NE"
+        },
+        {
+          "name": "AND"
+        },
+        {
+          "name": "ANY_VALUE"
+        },
+        {
+          "name": "APPROX_COUNT_DISTINCT"
+        },
+        {
+          "name": "ARGUMENT_ASSIGNMENT"
+        },
+        {
+          "name": "ARG_MAX"
+        },
+        {
+          "name": "ARG_MIN"
+        },
+        {
+          "name": "ARRAY_QUERY"
+        },
+        {
+          "name": "ARRAY_VALUE_CONSTRUCTOR"
+        },
+        {
+          "name": "AS"
+        },
+        {
+          "name": "ASCII"
+        },
+        {
+          "name": "ASIN"
+        },
+        {
+          "name": "ATAN"
+        },
+        {
+          "name": "ATAN2"
+        },
+        {
+          "name": "AVG"
+        },
+        {
+          "name": "BETWEEN"
+        },
+        {
+          "name": "BITAND"
+        },
+        {
+          "name": "BITCOUNT"
+        },
+        {
+          "name": "BITNOT"
+        },
+        {
+          "name": "BITOR"
+        },
+        {
+          "name": "BITXOR"
+        },
+        {
+          "name": "BIT_AND"
+        },
+        {
+          "name": "BIT_OR"
+        },
+        {
+          "name": "BIT_XOR"
+        },
+        {
+          "name": "CARDINALITY"
+        },
+        {
+          "name": "CASE"
+        },
+        {
+          "name": "CAST"
+        },
+        {
+          "name": "CBRT"
+        },
+        {
+          "name": "CEIL"
+        },
+        {
+          "name": "CHARACTER_LENGTH"
+        },
+        {
+          "name": "CHAR_LENGTH"
+        },
+        {
+          "name": "CHECKED_DIVIDE"
+        },
+        {
+          "name": "CHECKED_DIVIDE_INTEGER"
+        },
+        {
+          "name": "CHECKED_MINUS"
+        },
+        {
+          "name": "CHECKED_MULTIPLY"
+        },
+        {
+          "name": "CHECKED_PLUS"
+        },
+        {
+          "name": "CHECKED_UNARY_MINUS"
+        },
+        {
+          "name": "CLASSIFIER"
+        },
+        {
+          "name": "COALESCE"
+        },
+        {
+          "name": "COLLECT"
+        },
+        {
+          "name": "COLLECTION_TABLE"
+        },
+        {
+          "name": "COLUMN_LIST"
+        },
+        {
+          "name": "CONCAT"
+        },
+        {
+          "name": "CONTAINS"
+        },
+        {
+          "name": "CONVERT"
+        },
+        {
+          "name": "COS"
+        },
+        {
+          "name": "COT"
+        },
+        {
+          "name": "COUNT"
+        },
+        {
+          "name": "COVAR_POP"
+        },
+        {
+          "name": "COVAR_SAMP"
+        },
+        {
+          "name": "CUBE"
+        },
+        {
+          "name": "CUME_DIST"
+        },
+        {
+          "name": "CURRENT_CATALOG"
+        },
+        {
+          "name": "CURRENT_DATE"
+        },
+        {
+          "name": "CURRENT_PATH"
+        },
+        {
+          "name": "CURRENT_ROLE"
+        },
+        {
+          "name": "CURRENT_SCHEMA"
+        },
+        {
+          "name": "CURRENT_TIME"
+        },
+        {
+          "name": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "CURRENT_USER"
+        },
+        {
+          "name": "CURRENT_VALUE"
+        },
+        {
+          "name": "CURSOR"
+        },
+        {
+          "name": "DATETIME_PLUS"
+        },
+        {
+          "name": "DAYOFMONTH"
+        },
+        {
+          "name": "DAYOFWEEK"
+        },
+        {
+          "name": "DAYOFYEAR"
+        },
+        {
+          "name": "DEFAULT"
+        },
+        {
+          "name": "DEGREES"
+        },
+        {
+          "name": "DENSE_RANK"
+        },
+        {
+          "name": "DESC"
+        },
+        {
+          "name": "DESCRIPTOR"
+        },
+        {
+          "name": "DIVIDE"
+        },
+        {
+          "name": "DIVIDE_INTEGER"
+        },
+        {
+          "name": "DOT"
+        },
+        {
+          "name": "ELEMENT"
+        },
+        {
+          "name": "ELEMENT_SLICE"
+        },
+        {
+          "name": "EQUALS"
+        },
+        {
+          "name": "ESCAPE"
+        },
+        {
+          "name": "EVERY"
+        },
+        {
+          "name": "EXCEPT"
+        },
+        {
+          "name": "EXCEPT_ALL"
+        },
+        {
+          "name": "EXISTS"
+        },
+        {
+          "name": "EXP"
+        },
+        {
+          "name": "EXPLICIT_TABLE"
+        },
+        {
+          "name": "EXTEND"
+        },
+        {
+          "name": "EXTRACT"
+        },
+        {
+          "name": "FILTER"
+        },
+        {
+          "name": "FINAL"
+        },
+        {
+          "name": "FIRST"
+        },
+        {
+          "name": "FIRST_VALUE"
+        },
+        {
+          "name": "FLOOR"
+        },
+        {
+          "name": "FUSION"
+        },
+        {
+          "name": "GREATER_THAN"
+        },
+        {
+          "name": "GREATER_THAN_OR_EQUAL"
+        },
+        {
+          "name": "GROUPING"
+        },
+        {
+          "name": "GROUPING_ID"
+        },
+        {
+          "name": "GROUPING_SETS"
+        },
+        {
+          "name": "GROUP_ID"
+        },
+        {
+          "name": "HISTOGRAM_AGG"
+        },
+        {
+          "name": "HISTOGRAM_FIRST_VALUE"
+        },
+        {
+          "name": "HISTOGRAM_LAST_VALUE"
+        },
+        {
+          "name": "HISTOGRAM_MAX"
+        },
+        {
+          "name": "HISTOGRAM_MIN"
+        },
+        {
+          "name": "HOP"
+        },
+        {
+          "name": "HOP_END"
+        },
+        {
+          "name": "HOP_OLD"
+        },
+        {
+          "name": "HOP_START"
+        },
+        {
+          "name": "HOUR"
+        },
+        {
+          "name": "IGNORE_NULLS"
+        },
+        {
+          "name": "IMMEDIATELY_PRECEDES"
+        },
+        {
+          "name": "IMMEDIATELY_SUCCEEDS"
+        },
+        {
+          "name": "IN"
+        },
+        {
+          "name": "INITCAP"
+        },
+        {
+          "name": "INTERSECT"
+        },
+        {
+          "name": "INTERSECTION"
+        },
+        {
+          "name": "INTERSECT_ALL"
+        },
+        {
+          "name": "INTERVAL"
+        },
+        {
+          "name": "IS_A_SET"
+        },
+        {
+          "name": "IS_DIFFERENT_FROM"
+        },
+        {
+          "name": "IS_DISTINCT_FROM"
+        },
+        {
+          "name": "IS_EMPTY"
+        },
+        {
+          "name": "IS_FALSE"
+        },
+        {
+          "name": "IS_JSON_ARRAY"
+        },
+        {
+          "name": "IS_JSON_OBJECT"
+        },
+        {
+          "name": "IS_JSON_SCALAR"
+        },
+        {
+          "name": "IS_JSON_VALUE"
+        },
+        {
+          "name": "IS_NOT_A_SET"
+        },
+        {
+          "name": "IS_NOT_DISTINCT_FROM"
+        },
+        {
+          "name": "IS_NOT_EMPTY"
+        },
+        {
+          "name": "IS_NOT_FALSE"
+        },
+        {
+          "name": "IS_NOT_JSON_ARRAY"
+        },
+        {
+          "name": "IS_NOT_JSON_OBJECT"
+        },
+        {
+          "name": "IS_NOT_JSON_SCALAR"
+        },
+        {
+          "name": "IS_NOT_JSON_VALUE"
+        },
+        {
+          "name": "IS_NOT_NULL"
+        },
+        {
+          "name": "IS_NOT_TRUE"
+        },
+        {
+          "name": "IS_NOT_UNKNOWN"
+        },
+        {
+          "name": "IS_NULL"
+        },
+        {
+          "name": "IS_TRUE"
+        },
+        {
+          "name": "IS_UNKNOWN"
+        },
+        {
+          "name": "ITEM"
+        },
+        {
+          "name": "JSON_ARRAY"
+        },
+        {
+          "name": "JSON_ARRAYAGG"
+        },
+        {
+          "name": "JSON_DEPTH"
+        },
+        {
+          "name": "JSON_EXISTS"
+        },
+        {
+          "name": "JSON_INSERT"
+        },
+        {
+          "name": "JSON_KEYS"
+        },
+        {
+          "name": "JSON_LENGTH"
+        },
+        {
+          "name": "JSON_OBJECT"
+        },
+        {
+          "name": "JSON_OBJECTAGG"
+        },
+        {
+          "name": "JSON_PRETTY"
+        },
+        {
+          "name": "JSON_QUERY"
+        },
+        {
+          "name": "JSON_REMOVE"
+        },
+        {
+          "name": "JSON_REPLACE"
+        },
+        {
+          "name": "JSON_SET"
+        },
+        {
+          "name": "JSON_STORAGE_SIZE"
+        },
+        {
+          "name": "JSON_TYPE"
+        },
+        {
+          "name": "JSON_TYPE_OPERATOR"
+        },
+        {
+          "name": "JSON_VALUE"
+        },
+        {
+          "name": "JSON_VALUE_EXPRESSION"
+        },
+        {
+          "name": "LAG"
+        },
+        {
+          "name": "LAST"
+        },
+        {
+          "name": "LAST_DAY"
+        },
+        {
+          "name": "LAST_VALUE"
+        },
+        {
+          "name": "LATERAL"
+        },
+        {
+          "name": "LEAD"
+        },
+        {
+          "name": "LESS_THAN"
+        },
+        {
+          "name": "LESS_THAN_OR_EQUAL"
+        },
+        {
+          "name": "LIKE"
+        },
+        {
+          "name": "LISTAGG"
+        },
+        {
+          "name": "LITERAL_CHAIN"
+        },
+        {
+          "name": "LN"
+        },
+        {
+          "name": "LOCALTIME"
+        },
+        {
+          "name": "LOCALTIMESTAMP"
+        },
+        {
+          "name": "LOG10"
+        },
+        {
+          "name": "LOWER"
+        },
+        {
+          "name": "MAP_QUERY"
+        },
+        {
+          "name": "MAP_VALUE_CONSTRUCTOR"
+        },
+        {
+          "name": "MATCH_NUMBER"
+        },
+        {
+          "name": "MAX"
+        },
+        {
+          "name": "MEMBER_OF"
+        },
+        {
+          "name": "MIN"
+        },
+        {
+          "name": "MINUS"
+        },
+        {
+          "name": "MINUS_DATE"
+        },
+        {
+          "name": "MINUTE"
+        },
+        {
+          "name": "MOD"
+        },
+        {
+          "name": "MODE"
+        },
+        {
+          "name": "MONTH"
+        },
+        {
+          "name": "MULTIPLY"
+        },
+        {
+          "name": "MULTISET_EXCEPT"
+        },
+        {
+          "name": "MULTISET_EXCEPT_DISTINCT"
+        },
+        {
+          "name": "MULTISET_INTERSECT"
+        },
+        {
+          "name": "MULTISET_INTERSECT_DISTINCT"
+        },
+        {
+          "name": "MULTISET_QUERY"
+        },
+        {
+          "name": "MULTISET_UNION"
+        },
+        {
+          "name": "MULTISET_UNION_DISTINCT"
+        },
+        {
+          "name": "MULTISET_VALUE"
+        },
+        {
+          "name": "NEGATED_POSIX_REGEX_CASE_INSENSITIVE"
+        },
+        {
+          "name": "NEGATED_POSIX_REGEX_CASE_SENSITIVE"
+        },
+        {
+          "name": "NEW"
+        },
+        {
+          "name": "NEXT"
+        },
+        {
+          "name": "NEXT_VALUE"
+        },
+        {
+          "name": "NOT"
+        },
+        {
+          "name": "NOT_BETWEEN"
+        },
+        {
+          "name": "NOT_EQUALS"
+        },
+        {
+          "name": "NOT_IN"
+        },
+        {
+          "name": "NOT_LIKE"
+        },
+        {
+          "name": "NOT_SIMILAR_TO"
+        },
+        {
+          "name": "NOT_SUBMULTISET_OF"
+        },
+        {
+          "name": "NTH_VALUE"
+        },
+        {
+          "name": "NTILE"
+        },
+        {
+          "name": "NULLIF"
+        },
+        {
+          "name": "NULLS_FIRST"
+        },
+        {
+          "name": "NULLS_LAST"
+        },
+        {
+          "name": "OCTET_LENGTH"
+        },
+        {
+          "name": "OR"
+        },
+        {
+          "name": "OVER"
+        },
+        {
+          "name": "OVERLAPS"
+        },
+        {
+          "name": "OVERLAY"
+        },
+        {
+          "name": "PATTERN_ALTER"
+        },
+        {
+          "name": "PATTERN_CONCAT"
+        },
+        {
+          "name": "PATTERN_EXCLUDE"
+        },
+        {
+          "name": "PATTERN_PERMUTE"
+        },
+        {
+          "name": "PATTERN_QUANTIFIER"
+        },
+        {
+          "name": "PERCENTILE_CONT"
+        },
+        {
+          "name": "PERCENTILE_DISC"
+        },
+        {
+          "name": "PERCENT_RANK"
+        },
+        {
+          "name": "PERCENT_REMAINDER"
+        },
+        {
+          "name": "PERIOD_EQUALS"
+        },
+        {
+          "name": "PI"
+        },
+        {
+          "name": "PLUS"
+        },
+        {
+          "name": "POSITION"
+        },
+        {
+          "name": "POSIX_REGEX_CASE_INSENSITIVE"
+        },
+        {
+          "name": "POSIX_REGEX_CASE_SENSITIVE"
+        },
+        {
+          "name": "POWER"
+        },
+        {
+          "name": "PRECEDES"
+        },
+        {
+          "name": "PREV"
+        },
+        {
+          "name": "PROCEDURE_CALL"
+        },
+        {
+          "name": "QUANTIFY_OPERATORS"
+        },
+        {
+          "name": "QUARTER"
+        },
+        {
+          "name": "RADIANS"
+        },
+        {
+          "name": "RAND"
+        },
+        {
+          "name": "RAND_INTEGER"
+        },
+        {
+          "name": "RANK"
+        },
+        {
+          "name": "REGR_COUNT"
+        },
+        {
+          "name": "REGR_SXX"
+        },
+        {
+          "name": "REGR_SYY"
+        },
+        {
+          "name": "REINTERPRET"
+        },
+        {
+          "name": "REPLACE"
+        },
+        {
+          "name": "RESPECT_NULLS"
+        },
+        {
+          "name": "ROLLUP"
+        },
+        {
+          "name": "ROUND"
+        },
+        {
+          "name": "ROW"
+        },
+        {
+          "name": "ROW_NUMBER"
+        },
+        {
+          "name": "RUNNING"
+        },
+        {
+          "name": "SCALAR_QUERY"
+        },
+        {
+          "name": "SEARCH"
+        },
+        {
+          "name": "SECOND"
+        },
+        {
+          "name": "SESSION"
+        },
+        {
+          "name": "SESSION_END"
+        },
+        {
+          "name": "SESSION_OLD"
+        },
+        {
+          "name": "SESSION_START"
+        },
+        {
+          "name": "SESSION_USER"
+        },
+        {
+          "name": "SET_SEMANTICS_TABLE"
+        },
+        {
+          "name": "SIGN"
+        },
+        {
+          "name": "SIMILAR_TO"
+        },
+        {
+          "name": "SIN"
+        },
+        {
+          "name": "SINGLE_VALUE"
+        },
+        {
+          "name": "SLICE"
+        },
+        {
+          "name": "SOME"
+        },
+        {
+          "name": "SOME_EQ"
+        },
+        {
+          "name": "SOME_GE"
+        },
+        {
+          "name": "SOME_GT"
+        },
+        {
+          "name": "SOME_LE"
+        },
+        {
+          "name": "SOME_LT"
+        },
+        {
+          "name": "SOME_NE"
+        },
+        {
+          "name": "SQRT"
+        },
+        {
+          "name": "STDDEV"
+        },
+        {
+          "name": "STDDEV_POP"
+        },
+        {
+          "name": "STDDEV_SAMP"
+        },
+        {
+          "name": "STRUCT_ACCESS"
+        },
+        {
+          "name": "SUBMULTISET_OF"
+        },
+        {
+          "name": "SUBSTRING"
+        },
+        {
+          "name": "SUCCEEDS"
+        },
+        {
+          "name": "SUM"
+        },
+        {
+          "name": "SUM0"
+        },
+        {
+          "name": "SYMMETRIC_BETWEEN"
+        },
+        {
+          "name": "SYMMETRIC_NOT_BETWEEN"
+        },
+        {
+          "name": "SYSTEM_USER"
+        },
+        {
+          "name": "TABLESAMPLE"
+        },
+        {
+          "name": "TAN"
+        },
+        {
+          "name": "THROW"
+        },
+        {
+          "name": "TIMESTAMP_ADD"
+        },
+        {
+          "name": "TIMESTAMP_DIFF"
+        },
+        {
+          "name": "TRANSLATE"
+        },
+        {
+          "name": "TRIM"
+        },
+        {
+          "name": "TRUNCATE"
+        },
+        {
+          "name": "TUMBLE"
+        },
+        {
+          "name": "TUMBLE_END"
+        },
+        {
+          "name": "TUMBLE_OLD"
+        },
+        {
+          "name": "TUMBLE_START"
+        },
+        {
+          "name": "TYPEOF"
+        },
+        {
+          "name": "UNARY_MINUS"
+        },
+        {
+          "name": "UNARY_PLUS"
+        },
+        {
+          "name": "UNION"
+        },
+        {
+          "name": "UNION_ALL"
+        },
+        {
+          "name": "UNIQUE"
+        },
+        {
+          "name": "UNNEST"
+        },
+        {
+          "name": "UNNEST_WITH_ORDINALITY"
+        },
+        {
+          "name": "UPPER"
+        },
+        {
+          "name": "USER"
+        },
+        {
+          "name": "VALUES"
+        },
+        {
+          "name": "VARIANCE"
+        },
+        {
+          "name": "VARIANTNULL"
+        },
+        {
+          "name": "VAR_POP"
+        },
+        {
+          "name": "VAR_SAMP"
+        },
+        {
+          "name": "WEEK"
+        },
+        {
+          "name": "WITHIN_DISTINCT"
+        },
+        {
+          "name": "WITHIN_GROUP"
+        },
+        {
+          "name": "YEAR"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.calcite.sql.util.ReflectiveSqlOperatorTable",
+      "fields": [
+        {
+          "name": "IS_NAME"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.calcite.sql2rel.StandardConvertletTable"
+    },
+    {
+      "type": "org.apache.camel.attachment.AttachmentConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.es.converter.ElasticsearchActionRequestConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.file.GenericFileConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.http.HttpComponent",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.http.HttpComponentConfigurer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.http.HttpConvertersLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.http.HttpEndpointConfigurer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.http.HttpEntityConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.influxdb2.converters.CamelInfluxDb2ConvertersLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.jackson.converter.JacksonTypeConvertersLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.mongodb.converters.MongoDbBasicConvertersLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.mongodb.converters.MongoDbFallbackConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.platform.http.vertx.VertxConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.properties.PropertiesComponent",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.vertx.VertxComponentConfigurer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.vertx.VertxEndpointConfigurer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.component.vertx.common.CamelVertxCommonBulkConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.converter.CamelBaseBulkConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.converter.jaxp.CamelXmlJaxpBulkConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.converter.stream.StreamCacheBulkConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.http.common.HttpConverterLoader",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.impl.DefaultCamelContext"
+    },
+    {
+      "type": "org.apache.camel.impl.health.DefaultHealthCheckRegistry",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.language.simple.SimpleLanguage",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.processor.DefaultInternalProcessorFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.camel.processor.DefaultProcessorFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.IgniteCheckedException",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.IgniteJdbcDriver"
+    },
+    {
+      "type": "org.apache.ignite.IgniteJdbcThinDriver"
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheAtomicityMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheKeyConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheKeyConfiguration[]",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheRebalanceMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.CacheWriteSynchronizationMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.PartitionLossPolicy",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.QueryEntity",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.QueryIndex",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.QueryIndexType",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.QueryIndex[]",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.cache.affinity.AffinityKey"
+    },
+    {
+      "type": "org.apache.ignite.cache.affinity.rendezvous.RendezvousAffinityFunction",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "ignite"
+        },
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.cluster.ClusterState",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.compute.ComputeJobAdapter"
+    },
+    {
+      "type": "org.apache.ignite.compute.ComputeTaskAdapter"
+    },
+    {
+      "type": "org.apache.ignite.configuration.CacheConfiguration",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "evictFilter"
+        },
+        {
+          "name": "evictPlcFactory"
+        },
+        {
+          "name": "interceptor"
+        },
+        {
+          "name": "storeFactory"
+        },
+        {
+          "name": "storeSesLsnrs"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.configuration.CacheConfiguration$IgniteAllNodesPredicate",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.CheckpointWriteOrder",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.DataPageEvictionMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.DataRegionConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.DataStorageConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.DeploymentMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.DiskPageCompression",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.EncryptionConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.IgniteConfiguration",
+      "fields": [
+        {
+          "name": "activeOnStartPropSetFlag"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.configuration.PageReplacementMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.SystemDataRegionConfiguration",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.configuration.WALMode",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.events.EventType",
+      "fields": [
+        {
+          "name": "EVT_BASELINE_AUTO_ADJUST_AWAITING_TIME_CHANGED"
+        },
+        {
+          "name": "EVT_BASELINE_AUTO_ADJUST_ENABLED_CHANGED"
+        },
+        {
+          "name": "EVT_BASELINE_CHANGED"
+        },
+        {
+          "name": "EVT_CACHE_ENTRY_CREATED"
+        },
+        {
+          "name": "EVT_CACHE_ENTRY_DESTROYED"
+        },
+        {
+          "name": "EVT_CACHE_ENTRY_EVICTED"
+        },
+        {
+          "name": "EVT_CACHE_NODES_LEFT"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_EXPIRED"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_LOCKED"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_PUT"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_READ"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_REMOVED"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_TRANSFORMED"
+        },
+        {
+          "name": "EVT_CACHE_OBJECT_UNLOCKED"
+        },
+        {
+          "name": "EVT_CACHE_QUERY_EXECUTED"
+        },
+        {
+          "name": "EVT_CACHE_QUERY_OBJECT_READ"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_OBJECT_LOADED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_OBJECT_UNLOADED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_PART_DATA_LOST"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_PART_LOADED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_PART_MISSED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_PART_SUPPLIED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_PART_UNLOADED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_STARTED"
+        },
+        {
+          "name": "EVT_CACHE_REBALANCE_STOPPED"
+        },
+        {
+          "name": "EVT_CACHE_STARTED"
+        },
+        {
+          "name": "EVT_CACHE_STOPPED"
+        },
+        {
+          "name": "EVT_CHECKPOINT_LOADED"
+        },
+        {
+          "name": "EVT_CHECKPOINT_REMOVED"
+        },
+        {
+          "name": "EVT_CHECKPOINT_SAVED"
+        },
+        {
+          "name": "EVT_CLASS_DEPLOYED"
+        },
+        {
+          "name": "EVT_CLASS_DEPLOY_FAILED"
+        },
+        {
+          "name": "EVT_CLASS_UNDEPLOYED"
+        },
+        {
+          "name": "EVT_CLIENT_NODE_DISCONNECTED"
+        },
+        {
+          "name": "EVT_CLIENT_NODE_RECONNECTED"
+        },
+        {
+          "name": "EVT_CLUSTER_ACTIVATED"
+        },
+        {
+          "name": "EVT_CLUSTER_DEACTIVATED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_FAILED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_FINISHED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_RESTORE_FAILED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_RESTORE_FINISHED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_RESTORE_STARTED"
+        },
+        {
+          "name": "EVT_CLUSTER_SNAPSHOT_STARTED"
+        },
+        {
+          "name": "EVT_CLUSTER_STATE_CHANGED"
+        },
+        {
+          "name": "EVT_CLUSTER_STATE_CHANGE_STARTED"
+        },
+        {
+          "name": "EVT_CLUSTER_TAG_UPDATED"
+        },
+        {
+          "name": "EVT_CONSISTENCY_VIOLATION"
+        },
+        {
+          "name": "EVT_JOB_CANCELLED"
+        },
+        {
+          "name": "EVT_JOB_FAILED"
+        },
+        {
+          "name": "EVT_JOB_FAILED_OVER"
+        },
+        {
+          "name": "EVT_JOB_FINISHED"
+        },
+        {
+          "name": "EVT_JOB_MAPPED"
+        },
+        {
+          "name": "EVT_JOB_QUEUED"
+        },
+        {
+          "name": "EVT_JOB_REJECTED"
+        },
+        {
+          "name": "EVT_JOB_RESULTED"
+        },
+        {
+          "name": "EVT_JOB_STARTED"
+        },
+        {
+          "name": "EVT_JOB_TIMEDOUT"
+        },
+        {
+          "name": "EVT_MANAGEMENT_TASK_STARTED"
+        },
+        {
+          "name": "EVT_NODE_FAILED"
+        },
+        {
+          "name": "EVT_NODE_JOINED"
+        },
+        {
+          "name": "EVT_NODE_LEFT"
+        },
+        {
+          "name": "EVT_NODE_METRICS_UPDATED"
+        },
+        {
+          "name": "EVT_NODE_SEGMENTED"
+        },
+        {
+          "name": "EVT_NODE_VALIDATION_FAILED"
+        },
+        {
+          "name": "EVT_PAGE_REPLACEMENT_STARTED"
+        },
+        {
+          "name": "EVT_SQL_QUERY_EXECUTION"
+        },
+        {
+          "name": "EVT_TASK_DEPLOYED"
+        },
+        {
+          "name": "EVT_TASK_DEPLOY_FAILED"
+        },
+        {
+          "name": "EVT_TASK_FAILED"
+        },
+        {
+          "name": "EVT_TASK_FINISHED"
+        },
+        {
+          "name": "EVT_TASK_REDUCED"
+        },
+        {
+          "name": "EVT_TASK_SESSION_ATTR_SET"
+        },
+        {
+          "name": "EVT_TASK_STARTED"
+        },
+        {
+          "name": "EVT_TASK_TIMEDOUT"
+        },
+        {
+          "name": "EVT_TASK_UNDEPLOYED"
+        },
+        {
+          "name": "EVT_TX_COMMITTED"
+        },
+        {
+          "name": "EVT_TX_RESUMED"
+        },
+        {
+          "name": "EVT_TX_ROLLED_BACK"
+        },
+        {
+          "name": "EVT_TX_STARTED"
+        },
+        {
+          "name": "EVT_TX_SUSPENDED"
+        },
+        {
+          "name": "EVT_WAL_SEGMENT_ARCHIVED"
+        },
+        {
+          "name": "EVT_WAL_SEGMENT_COMPACTED"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.failure.AbstractFailureHandler",
+      "fields": [
+        {
+          "name": "ignoredFailureTypes"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.failure.NoOpFailureHandler"
+    },
+    {
+      "type": "org.apache.ignite.internal.ClusterLocalNodeMetricsMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.ClusterMetricsMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.ComputeMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.GridTopic$T4",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.GridTopic$T6",
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.IgniteMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.IgnitionMXBeanAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.QueryMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.ServiceMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.TransactionMetricsMxBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.TransactionsMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinariesFactoryImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinaryFieldMetadata",
+      "fields": [
+        {
+          "name": "fieldId"
+        },
+        {
+          "name": "typeId"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinaryMetadata",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "affKeyFieldName"
+        },
+        {
+          "name": "fields"
+        },
+        {
+          "name": "isEnum"
+        },
+        {
+          "name": "schemas"
+        },
+        {
+          "name": "typeId"
+        },
+        {
+          "name": "typeName"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinaryObjectExImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinaryObjectOffheapImpl",
+      "fields": [
+        {
+          "name": "ptr"
+        },
+        {
+          "name": "size"
+        },
+        {
+          "name": "start"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinarySchema",
+      "fields": [
+        {
+          "name": "id0"
+        },
+        {
+          "name": "id1"
+        },
+        {
+          "name": "id2"
+        },
+        {
+          "name": "id3"
+        },
+        {
+          "name": "idToOrderMask"
+        },
+        {
+          "name": "schemaId"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.BinaryTreeMap"
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.builder.BinaryObjectBuildersFactoryImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.binary.streams.BinaryStreamsFactoryImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.cluster.ClusterGroupAdapter$CachesFilter",
+      "fields": [
+        {
+          "name": "ignite"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.direct.DirectMessageReader$StateItem[]"
+    },
+    {
+      "type": "org.apache.ignite.internal.direct.DirectMessageWriter$StateItem[]"
+    },
+    {
+      "type": "org.apache.ignite.internal.dto.IgniteDataTransferObject",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.events.DiscoveryCustomEvent",
+      "fields": [
+        {
+          "name": "EVT_DISCOVERY_CUSTOM_EVT"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.management.ChangeTagCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.DeactivateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.SetStateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.ShutdownPolicyCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.SystemViewCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.api.NoArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineAddCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineAutoAdjustCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineCommand$BaselineTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineRemoveCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineSetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.baseline.BaselineVersionCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheClearCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheContentionCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheCreateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheDestroyCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheDistributionCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheFindGarbageCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheIdleVerifyCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheIdleVerifyDumpCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheIndexesForceRebuildCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheIndexesListCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheIndexesRebuildStatusCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheListCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheMetricsCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheResetLostPartitionsCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheScheduleIndexesRebuildCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.CacheValidateIndexesCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cache.scan.CacheScanCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cdc.CdcDeleteLostSegmentLinksCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.cdc.CdcResendCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.checkpoint.CheckpointCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.consistency.ConsistencyRepairCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.defragmentation.DefragmentationCommand$DefragmentationCancelCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.defragmentation.DefragmentationCommand$DefragmentationStatusCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.defragmentation.DefragmentationScheduleCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.diagnostic.DiagnosticConnectivityCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.diagnostic.DiagnosticPagelocksCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.encryption.EncryptionCacheGroupArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.encryption.EncryptionChangeMasterKeyCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.encryption.EncryptionReencryptionRateLimitCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillClientCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillComputeCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillContinuousCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillScanCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillServiceCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillSnapshotCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillSqlCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.KillTransactionCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.kill.SnapshotCancelTask$CancelSnapshotArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.meta.MetaDetailsCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.meta.MetaRemoveCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.meta.MetaUpdateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.metric.MetricCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.metric.MetricConfigureHistogramCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.metric.MetricConfigureHitrateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.metric.MetricConfigureMaxValueCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.performancestatistics.PerformanceStatisticsCommand$PerformanceStatisticsRotateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.performancestatistics.PerformanceStatisticsCommand$PerformanceStatisticsStartCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.performancestatistics.PerformanceStatisticsCommand$PerformanceStatisticsStatusCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.performancestatistics.PerformanceStatisticsCommand$PerformanceStatisticsStopCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceBackupCachesTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCleanCachesTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceBackupAllTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceBackupCorruptedTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceCleanAllTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceCleanCorruptedTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceInfoTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.persistence.PersistenceCommand$PersistenceTaskArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.property.PropertyGetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.property.PropertyListCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.property.PropertySetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.rollingupgrade.RollingUpgradeEnableCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.snapshot.SnapshotCancelCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.snapshot.SnapshotCheckCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.snapshot.SnapshotCreateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.snapshot.SnapshotRestoreCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationCommand$TracingConfigurationCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationCommand$TracingConfigurationResetAllCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationCommand$TracingConfigurationResetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationGetAllCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationGetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tracing.TracingConfigurationSetCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tx.TxCommand$AbstractTxCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tx.TxCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.tx.TxInfoCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.wal.WalDeleteCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.wal.WalDisableCommand$WalDisableCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.wal.WalEnableCommand$WalEnableCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.wal.WalPrintCommand$WalPrintCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.management.wal.WalStateCommandArg"
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.discovery.CustomMessageWrapper",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.encryption.EncryptionMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.encryption.GridEncryptionManager$NodeEncryptionKeys",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.systemview.AbstractSystemViewExporterSpi"
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.systemview.JmxSystemViewExporterSpi"
+    },
+    {
+      "type": "org.apache.ignite.internal.managers.systemview.SqlViewExporterSpi"
+    },
+    {
+      "type": "org.apache.ignite.internal.mxbean.IgniteStandardMXBean"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.GridProcessorAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.affinity.AffinityTopologyVersion",
+      "fields": [
+        {
+          "name": "minorTopVer"
+        },
+        {
+          "name": "topVer"
+        }
+      ],
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheAffinityChangeMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheConfigurationEnrichment",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheDefaultBinaryAffinityKeyMapper",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheEntryPredicate[]"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheGroupData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheJoinNodeDiscoveryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheJoinNodeDiscoveryData$CacheInfo",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheNodeCommonDiscoveryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.CacheType",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.DynamicCacheChangeBatch",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.DynamicCacheChangeRequest",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridCacheAdapter$SizeLongJob"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridCacheAdapter$SizeLongTask"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridCacheAdapter$TopologyVersionAwareJob",
+      "fields": [
+        {
+          "name": "ignite"
+        },
+        {
+          "name": "jobCtx"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridCacheDefaultAffinityKeyMapper",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "log"
+        }
+      ],
+      "methods": [
+        {
+          "name": "ignite",
+          "parameterTypes": [
+            "org.apache.ignite.Ignite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridCacheDefaultAffinityKeyMapper$1",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.GridChangeGlobalStateMessageResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.QueryCursorImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.StoredCacheData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.binary.BinaryMetadataVersionInfo",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.binary.MetadataUpdateAcceptedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.binary.MetadataUpdateProposedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.binary.MetadataUpdateProposedMessage$ProposalStatus",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.GridCacheTtlUpdateRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.GridCacheTxRecoveryRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.GridCacheTxRecoveryResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.GridDistributedTxRemoteAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.GridNearUnlockRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtAffinityAssignmentRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtAffinityAssignmentResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtLockRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtLockResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxFinishFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxFinishRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxFinishResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxLocal"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxLocalAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxOnePhaseCommitAckRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxPrepareFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxPrepareRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtTxPrepareResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridDhtUnlockRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.GridPartitionedSingleGetFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.TransactionAttributesAwareRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.AtomicApplicationAttributesAwareRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridDhtAtomicAbstractUpdateRequest",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridDhtAtomicDeferredUpdateResponse",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridDhtAtomicNearResponse",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridDhtAtomicUpdateResponse",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridNearAtomicAbstractUpdateRequest",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridNearAtomicCheckUpdateRequest",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.atomic.GridNearAtomicUpdateResponse",
+      "fields": [
+        {
+          "name": "CACHE_MSG_IDX"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.colocated.GridDhtColocatedLockFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtForceKeysRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtForceKeysResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionDemander$RebalanceFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionFullMap",
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionMap",
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionsFullMessage"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionsSingleMessage"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.dht.preloader.GridDhtPartitionsSingleRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearGetRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearGetResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearLockRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearLockResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearOptimisticTxPrepareFuture$MiniFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearSingleGetRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearSingleGetResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxFinishRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxFinishResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxLocal"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxPrepareFutureAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxPrepareRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.distributed.near.GridNearTxPrepareResponse"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.jta.CacheJtaManager"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.jta.CacheNoopJtaManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.DataStorageMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.defragmentation.DefragmentationMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.diagnostic.pagelocktracker.PageLockTrackerMXBean"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.diagnostic.pagelocktracker.PageLockTrackerMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.file.AsyncFileIOFactory",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.snapshot.IncrementalSnapshotAwareMessage"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.persistence.snapshot.SnapshotMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.query.GridCacheQueryRequest"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.query.continuous.CacheContinuousQueryBatchAck"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.query.continuous.CacheContinuousQueryHandler",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.transactions.IgniteTxAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.transactions.IgniteTxEntry"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.transactions.IgniteTxLocalAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.version.GridCacheVersion[]"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cache.warmup.WarmUpMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C1"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C1MLA"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C2"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C2MLA"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C4"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.closure.GridClosureProcessor$C4MLA"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.BaselineAutoAdjustMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.BaselineTopology",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.BranchingPointType",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.ClusterIdAndTag",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.DiscoveryDataClusterState",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.GridClusterStateProcessor$BaselineStateAndHistoryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.cluster.IgniteClusterMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.compress.CompressionProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.apache.ignite.internal.GridKernalContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.compress.CompressionProcessorImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.AbstractContinuousMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.GridContinuousProcessor$DiscoveryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.GridContinuousProcessor$DiscoveryDataItem",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.StartRequestData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.StartRoutineAckDiscoveryMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.StartRoutineDiscoveryMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.StopRoutineAckDiscoveryMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.continuous.StopRoutineDiscoveryMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.AtomicDataStructureValue"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.CollocatedQueueItemKey",
+      "fields": [
+        {
+          "name": "idx"
+        },
+        {
+          "name": "queueNameHash"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.CollocatedSetItemKey",
+      "fields": [
+        {
+          "name": "setNameHash"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.DataStructuresProcessor"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.DataStructuresProcessor$DataStructuresEntryFilter",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.DataStructuresProcessor$DataStructuresEntryListener",
+      "fields": [
+        {
+          "name": "this$0"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.GridCacheInternalKeyImpl",
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.GridCacheLockState",
+      "fields": [
+        {
+          "name": "serialVersionUID"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.datastructures.VolatileAtomicDataStructureValue"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.marshaller.MappedName",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.marshaller.MappingAcceptedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.marshaller.MappingProposedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.marshaller.MappingProposedMessage$ProposalStatus",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.marshaller.MarshallerMappingItem",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageCasAckMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageCasMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageClusterNodeData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageHistoryItem",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageHistoryItemSerializer"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageHistoryItem[]",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageJoiningNodeData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageUpdateAckMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageUpdateMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageVersion",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metastorage.persistence.DistributedMetaStorageVersionSerializer"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metric.MetricsMxBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metric.SqlViewMetricExporterSpi"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metric.impl.AtomicLongMetric"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.metric.impl.IntMetricImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.odbc.ClientListenerProcessor$ClientProcessorMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.performancestatistics.PerformanceStatisticsMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.platform.PlatformNoopProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.apache.ignite.internal.GridKernalContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.QueryEntityEx",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.QuerySchema",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.calcite.CalciteQueryProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.apache.ignite.internal.GridKernalContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.calcite.message.CalciteMessageFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.calcite.prepare.IgniteConvertletTable"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.calcite.sql.fun.IgniteOwnSqlOperatorTable",
+      "fields": [
+        {
+          "name": "BITAND"
+        },
+        {
+          "name": "BITOR"
+        },
+        {
+          "name": "BITXOR"
+        },
+        {
+          "name": "GREATEST2"
+        },
+        {
+          "name": "LEAST2"
+        },
+        {
+          "name": "LENGTH"
+        },
+        {
+          "name": "NULL_BOUND"
+        },
+        {
+          "name": "QUERY_ENGINE"
+        },
+        {
+          "name": "SYSTEM_RANGE"
+        },
+        {
+          "name": "TYPEOF"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.DmlStatementsProcessor$ModifyingEntryProcessor"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.H2TableEngine",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.H2Utils"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.IgniteH2Indexing",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.opt.GeoSpatialUtils"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.opt.GridH2DefaultTableEngine",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.opt.GridH2Table"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.opt.H2PlainRowFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.sys.SqlSystemTableEngine",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.twostep.AbstractReducer"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.twostep.ReduceTableEngine",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.h2.twostep.msg.GridH2ValueMessageFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.running.SqlQueryMXBean"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.query.running.SqlQueryMXBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.schedule.IgniteNoopScheduleProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.apache.ignite.internal.GridKernalContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.schedule.IgniteScheduleProcessor"
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.segmentation.os.GridOsSegmentationProcessor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.apache.ignite.internal.GridKernalContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.service.ServiceProcessorCommonDiscoveryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.service.ServiceProcessorJoinNodeDiscoveryData",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.processors.tracing.messages.SpanContainer",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.GridReflectionCache",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.GridSerializableMap",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.GridSpinReadWriteLock",
+      "fields": [
+        {
+          "name": "pendingWLocks"
+        },
+        {
+          "name": "state"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.future.GridCompoundFuture"
+    },
+    {
+      "type": "org.apache.ignite.internal.util.future.GridFutureAdapter"
+    },
+    {
+      "type": "org.apache.ignite.internal.util.lang.GridMapEntry"
+    },
+    {
+      "type": "org.apache.ignite.internal.util.lang.gridfunc.EntryByKeyEvaluationPredicate",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.lang.gridfunc.IsAllPredicate",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.lang.gridfunc.PredicateMapView",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridNioCodecFilter",
+      "fields": [
+        {
+          "name": "directMode"
+        },
+        {
+          "name": "parser"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridNioRecoveryDescriptor",
+      "fields": [
+        {
+          "name": "acked"
+        },
+        {
+          "name": "connectCnt"
+        },
+        {
+          "name": "connected"
+        },
+        {
+          "name": "lastAck"
+        },
+        {
+          "name": "node"
+        },
+        {
+          "name": "nodeLeft"
+        },
+        {
+          "name": "pairedConnections"
+        },
+        {
+          "name": "queueLimit"
+        },
+        {
+          "name": "rcvCnt"
+        },
+        {
+          "name": "resendCnt"
+        },
+        {
+          "name": "reserveCnt"
+        },
+        {
+          "name": "reserved"
+        },
+        {
+          "name": "sentCnt"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridNioServer$AbstractNioClientWorker",
+      "fields": [
+        {
+          "name": "bytesRcvd"
+        },
+        {
+          "name": "bytesRcvd0"
+        },
+        {
+          "name": "bytesSent"
+        },
+        {
+          "name": "bytesSent0"
+        },
+        {
+          "name": "idx"
+        },
+        {
+          "name": "select"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridNioServer$DirectNioClientWorker"
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridNioSessionImpl",
+      "fields": [
+        {
+          "name": "accepted"
+        },
+        {
+          "name": "bytesRcvd"
+        },
+        {
+          "name": "bytesRcvd0"
+        },
+        {
+          "name": "bytesSent"
+        },
+        {
+          "name": "bytesSent0"
+        },
+        {
+          "name": "closeTime"
+        },
+        {
+          "name": "createTime"
+        },
+        {
+          "name": "filterChain"
+        },
+        {
+          "name": "lastRcvTime"
+        },
+        {
+          "name": "lastSndTime"
+        },
+        {
+          "name": "locAddr"
+        },
+        {
+          "name": "markedForClose"
+        },
+        {
+          "name": "readsPaused"
+        },
+        {
+          "name": "rmtAddr"
+        },
+        {
+          "name": "sndSchedTime"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.nio.GridSelectorNioSessionImpl",
+      "fields": [
+        {
+          "name": "closeSocket"
+        },
+        {
+          "name": "inRecovery"
+        },
+        {
+          "name": "maxMessagesQueueSizeMetric"
+        },
+        {
+          "name": "outRecovery"
+        },
+        {
+          "name": "outboundMessagesQueueSizeMetric"
+        },
+        {
+          "name": "readBuf"
+        },
+        {
+          "name": "worker"
+        },
+        {
+          "name": "writeBuf"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.util.spring.IgniteSpringHelperImpl"
+    },
+    {
+      "type": "org.apache.ignite.internal.util.typedef.T2",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.internal.util.worker.GridWorker",
+      "fields": [
+        {
+          "name": "finished"
+        },
+        {
+          "name": "heartbeatTs"
+        },
+        {
+          "name": "igniteInstanceName"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "runner"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.internal.worker.FailureHandlingMxBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.lang.IgniteBiTuple",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.lang.IgnitePredicate[]",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.lang.IgniteProductVersion",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.lang.IgniteUuid",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.logger.slf4j.Slf4jLogger",
+      "fields": [
+        {
+          "name": "impl"
+        },
+        {
+          "name": "quiet"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.marshaller.MarshallersFactoryImpl"
+    },
+    {
+      "type": "org.apache.ignite.marshaller.jdk.JdkMarshallerDummySerializable",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.marshaller.jdk.JdkMarshallerImpl"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.BaselineAutoAdjustMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.ClientProcessorMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.ClusterMetricsMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.ComputeMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.DataStorageMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.DefragmentationMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.EncryptionMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.FailureHandlingMxBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.IgniteClusterMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.IgniteMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.IgnitionMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.MXBeanDescription"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.MXBeanParameter"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.MXBeanParametersDescriptions"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.MXBeanParametersNames"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.MetricsMxBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.PerformanceStatisticsMBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.QueryMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.ServiceMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.SnapshotMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.TransactionMetricsMxBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.TransactionsMXBean"
+    },
+    {
+      "type": "org.apache.ignite.mxbean.WarmUpMXBean"
+    },
+    {
+      "type": "org.apache.ignite.plugin.CachePluginConfiguration[]",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.plugin.extensions.communication.MessageSerializer[]"
+    },
+    {
+      "type": "org.apache.ignite.spi.IgniteSpiAdapter",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ],
+      "methods": [
+        {
+          "name": "injectResources",
+          "parameterTypes": [
+            "org.apache.ignite.Ignite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.IgniteSpiManagementMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.checkpoint.noop.NoopCheckpointSpi",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.collision.noop.NoopCollisionSpi"
+    },
+    {
+      "type": "org.apache.ignite.spi.communication.tcp.TcpCommunicationSpi",
+      "fields": [
+        {
+          "name": "commWorker"
+        },
+        {
+          "name": "diagnosticLog"
+        },
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.communication.tcp.TcpCommunicationSpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.communication.tcp.internal.CommunicationWorker"
+    },
+    {
+      "type": "org.apache.ignite.spi.communication.tcp.internal.TcpCommunicationConfigInitializer",
+      "methods": [
+        {
+          "name": "injectResources",
+          "parameterTypes": [
+            "org.apache.ignite.Ignite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.communication.tcp.internal.TcpCommunicationSpiMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.spi.deployment.local.LocalDeploymentSpi",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.deployment.local.LocalDeploymentSpi$LocalDeploymentSpiMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.spi.deployment.local.LocalDeploymentSpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.DiscoverySpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.TcpDiscoverySpi",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ],
+      "methods": [
+        {
+          "name": "injectResources",
+          "parameterTypes": [
+            "org.apache.ignite.Ignite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.TcpDiscoverySpi$TcpDiscoverySpiMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.TcpDiscoverySpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.internal.DiscoveryDataPacket",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.internal.TcpDiscoveryNode",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "addrs"
+        },
+        {
+          "name": "consistentId"
+        },
+        {
+          "name": "discPort"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "intOrder"
+        },
+        {
+          "name": "loc"
+        },
+        {
+          "name": "order"
+        },
+        {
+          "name": "sockAddrs"
+        },
+        {
+          "name": "ver"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.internal.TcpDiscoveryNode$1",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.ipfinder.TcpDiscoveryIpFinderAdapter",
+      "fields": [
+        {
+          "name": "ignite"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.ipfinder.vm.TcpDiscoveryVmIpFinder",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryAbstractMessage",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "failedNodes"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "sndNodeId"
+        },
+        {
+          "name": "topVer"
+        },
+        {
+          "name": "verifierNodeId"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryAbstractTraceableMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryCustomEventMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryJoinRequestMessage",
+      "serializable": true,
+      "fields": [
+        {
+          "name": "dataPacket"
+        },
+        {
+          "name": "node"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryNodeAddFinishedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.discovery.tcp.messages.TcpDiscoveryNodeAddedMessage",
+      "serializable": true
+    },
+    {
+      "type": "org.apache.ignite.spi.encryption.noop.NoopEncryptionSpi"
+    },
+    {
+      "type": "org.apache.ignite.spi.eventstorage.NoopEventStorageSpi"
+    },
+    {
+      "type": "org.apache.ignite.spi.failover.always.AlwaysFailoverSpi",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.failover.always.AlwaysFailoverSpi$AlwaysFailoverSpiMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.spi.failover.always.AlwaysFailoverSpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.indexing.noop.NoopIndexingSpi"
+    },
+    {
+      "type": "org.apache.ignite.spi.loadbalancing.roundrobin.RoundRobinLoadBalancingSpi",
+      "fields": [
+        {
+          "name": "log"
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ignite.spi.loadbalancing.roundrobin.RoundRobinLoadBalancingSpi$RoundRobinLoadBalancingSpiMBeanImpl"
+    },
+    {
+      "type": "org.apache.ignite.spi.loadbalancing.roundrobin.RoundRobinLoadBalancingSpiMBean"
+    },
+    {
+      "type": "org.apache.ignite.spi.metric.jmx.JmxMetricExporterSpi"
+    },
+    {
+      "type": "org.apache.ignite.spi.tracing.NoopTracingSpi"
+    },
+    {
+      "type": "org.apache.ignite.transactions.TransactionMetrics"
+    },
+    {
+      "type": "org.apache.ignite.util.AttributeNodeFilter",
+      "serializable": true
+    },
+    {
+      "type": "org.brotli.dec.BrotliInputStream"
+    },
+    {
+      "type": "org.h2.Driver"
+    },
+    {
+      "type": "org.h2.command.CommandContainer",
+      "fields": [
+        {
+          "name": "prepared"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.command.CommandList"
+    },
+    {
+      "type": "org.h2.command.ddl.AlterTableAlterColumn"
+    },
+    {
+      "type": "org.h2.command.ddl.CommandWithColumns"
+    },
+    {
+      "type": "org.h2.command.ddl.CreateIndex"
+    },
+    {
+      "type": "org.h2.command.ddl.CreateTable"
+    },
+    {
+      "type": "org.h2.command.ddl.DropIndex"
+    },
+    {
+      "type": "org.h2.command.ddl.DropTable"
+    },
+    {
+      "type": "org.h2.command.ddl.SchemaCommand"
+    },
+    {
+      "type": "org.h2.command.dml.Delete"
+    },
+    {
+      "type": "org.h2.command.dml.Explain"
+    },
+    {
+      "type": "org.h2.command.dml.Insert"
+    },
+    {
+      "type": "org.h2.command.dml.Merge"
+    },
+    {
+      "type": "org.h2.command.dml.Select",
+      "fields": [
+        {
+          "name": "condition"
+        },
+        {
+          "name": "groupIndex"
+        },
+        {
+          "name": "havingIndex"
+        },
+        {
+          "name": "isForUpdate"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.command.dml.SelectUnion"
+    },
+    {
+      "type": "org.h2.command.dml.Update",
+      "fields": [
+        {
+          "name": "columns"
+        },
+        {
+          "name": "condition"
+        },
+        {
+          "name": "expressionMap"
+        },
+        {
+          "name": "limitExpr"
+        },
+        {
+          "name": "targetTableFilter"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.engine.ConnectionInfo"
+    },
+    {
+      "type": "org.h2.engine.Database"
+    },
+    {
+      "type": "org.h2.engine.Engine",
+      "methods": [
+        {
+          "name": "getInstance",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.h2.engine.Session",
+      "fields": [
+        {
+          "name": "localTempTables"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.expression.Aggregate"
+    },
+    {
+      "type": "org.h2.expression.CompareLike"
+    },
+    {
+      "type": "org.h2.expression.Comparison",
+      "fields": [
+        {
+          "name": "compareType"
+        },
+        {
+          "name": "left"
+        },
+        {
+          "name": "right"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.expression.ConditionAndOr",
+      "fields": [
+        {
+          "name": "andOrType"
+        },
+        {
+          "name": "left"
+        },
+        {
+          "name": "right"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.expression.ConditionExists"
+    },
+    {
+      "type": "org.h2.expression.ConditionIn"
+    },
+    {
+      "type": "org.h2.expression.ConditionInConstantSet"
+    },
+    {
+      "type": "org.h2.expression.ConditionInSelect"
+    },
+    {
+      "type": "org.h2.expression.ExpressionColumn",
+      "fields": [
+        {
+          "name": "schemaName"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.expression.ExpressionList"
+    },
+    {
+      "type": "org.h2.expression.Function",
+      "fields": [
+        {
+          "name": "FUNCTIONS"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.expression.JavaFunction"
+    },
+    {
+      "type": "org.h2.expression.Operation"
+    },
+    {
+      "type": "org.h2.expression.TableFunction"
+    },
+    {
+      "type": "org.h2.jdbc.JdbcPreparedStatement",
+      "fields": [
+        {
+          "name": "command"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.jdbc.JdbcResultSet",
+      "fields": [
+        {
+          "name": "result"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.table.Column"
+    },
+    {
+      "type": "org.h2.table.FunctionTable"
+    },
+    {
+      "type": "org.h2.table.IndexColumn"
+    },
+    {
+      "type": "org.h2.table.RangeTable"
+    },
+    {
+      "type": "org.h2.table.TableFilter",
+      "fields": [
+        {
+          "name": "alias"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.table.TableView"
+    },
+    {
+      "type": "org.h2.upgrade.v1_1.Driver"
+    },
+    {
+      "type": "org.jsr166.ConcurrentLinkedDeque8",
+      "fields": [
+        {
+          "name": "head"
+        },
+        {
+          "name": "tail"
+        }
+      ]
+    },
+    {
+      "type": "org.jsr166.ConcurrentLinkedDeque8$Node",
+      "fields": [
+        {
+          "name": "item"
+        },
+        {
+          "name": "next"
+        },
+        {
+          "name": "prev"
+        }
+      ]
+    },
+    {
+      "type": "org.locationtech.jts.geom.Geometry"
+    },
+    {
+      "type": "org.postgresql.Driver"
+    },
+    {
+      "type": "org.springframework.context.ApplicationContext"
+    },
+    {
+      "type": "short[]"
+    },
+    {
+      "type": "sun.management.ClassLoadingImpl"
+    },
+    {
+      "type": "sun.management.CompilationImpl"
+    },
+    {
+      "type": "sun.management.ManagementFactoryHelper$1"
+    },
+    {
+      "type": "sun.management.ManagementFactoryHelper$PlatformLoggingImpl"
+    },
+    {
+      "type": "sun.management.MemoryImpl"
+    },
+    {
+      "type": "sun.management.MemoryManagerImpl"
+    },
+    {
+      "type": "sun.management.MemoryPoolImpl"
+    },
+    {
+      "type": "sun.management.RuntimeImpl"
+    },
+    {
+      "type": "sun.management.VMManagementImpl",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "compTimeMonitoringSupport"
+        },
+        {
+          "name": "currentThreadCpuTimeSupport"
+        },
+        {
+          "name": "objectMonitorUsageSupport"
+        },
+        {
+          "name": "otherThreadCpuTimeSupport"
+        },
+        {
+          "name": "remoteDiagnosticCommandsSupport"
+        },
+        {
+          "name": "synchronizerUsageSupport"
+        },
+        {
+          "name": "threadAllocatedMemorySupport"
+        },
+        {
+          "name": "threadContentionMonitoringSupport"
+        }
+      ]
+    },
+    {
+      "type": "sun.misc.Unsafe",
+      "fields": [
+        {
+          "name": "theUnsafe"
+        }
+      ],
+      "methods": [
+        {
+          "name": "invokeCleaner",
+          "parameterTypes": [
+            "java.nio.ByteBuffer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.net.www.protocol.http.Handler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.nio.ch.SelectorImpl",
+      "fields": [
+        {
+          "name": "publicSelectedKeys"
+        },
+        {
+          "name": "selectedKeys"
+        }
+      ]
+    },
+    {
+      "type": "sun.reflect.ReflectionFactory",
+      "methods": [
+        {
+          "name": "getReflectionFactory",
+          "parameterTypes": []
+        },
+        {
+          "name": "newConstructorForSerialization",
+          "parameterTypes": [
+            "java.lang.Class",
+            "java.lang.reflect.Constructor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.reflect.misc.Trampoline",
+      "methods": [
+        {
+          "name": "invoke",
+          "parameterTypes": [
+            "java.lang.reflect.Method",
+            "java.lang.Object",
+            "java.lang.Object[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.pkcs12.PKCS12KeyStore",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.pkcs12.PKCS12KeyStore$DualFormatPKCS12",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.DRBG",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.security.SecureRandomParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.MD5",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA2$SHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.X509Factory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.rsa.RSAKeyFactory$Legacy",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.ssl.SSLContextImpl$TLSContext",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.ssl.TrustManagerFactoryImpl$PKIXFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.AuthorityInfoAccessExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.AuthorityKeyIdentifierExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.BasicConstraintsExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.CRLDistributionPointsExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.CertificatePoliciesExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.ExtendedKeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.KeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.NetscapeCertTypeExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.PrivateKeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.SubjectKeyIdentifierExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en_US"
+    },
+    {
+      "type": "sun.util.resources.cldr.CalendarData"
+    },
+    {
+      "type": {
+        "lambda": {
+          "declaringClass": "com.wind.taiyi.verticles.sharding.ignite.IgniteClusterEventListener",
+          "interfaces": [
+            "org.apache.ignite.lang.IgnitePredicate"
+          ]
+        }
+      }
+    },
+    {
+      "type": {
+        "lambda": {
+          "declaringClass": "io.vertx.spi.cluster.ignite.IgniteClusterManager",
+          "interfaces": [
+            "org.apache.ignite.lang.IgnitePredicate"
+          ]
+        }
+      }
+    },
+    {
+      "type": {
+        "lambda": {
+          "declaringClass": "io.vertx.spi.cluster.ignite.impl.SubsMapHelper",
+          "interfaces": [
+            "javax.cache.event.CacheEntryUpdatedListener"
+          ]
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "glob": "META-INF/classnames-default-blacklist.properties"
+    },
+    {
+      "glob": "META-INF/classnames-jdk.properties"
+    },
+    {
+      "glob": "META-INF/classnames.properties"
+    },
+    {
+      "glob": "META-INF/maven/com.googlecode.aviator/aviator/pom.properties"
+    },
+    {
+      "glob": "META-INF/maven/org.apache.camel/camel-base-engine/pom.properties"
+    },
+    {
+      "glob": "META-INF/services/ch.qos.logback.classic.spi.Configurator"
+    },
+    {
+      "glob": "META-INF/services/io.vertx.config.spi.ConfigProcessor"
+    },
+    {
+      "glob": "META-INF/services/io.vertx.config.spi.ConfigStoreFactory"
+    },
+    {
+      "glob": "META-INF/services/io.vertx.core.spi.JsonFactory"
+    },
+    {
+      "glob": "META-INF/services/io.vertx.core.spi.VerticleFactory"
+    },
+    {
+      "glob": "META-INF/services/io.vertx.core.spi.VertxServiceProvider"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.URLStreamHandlerProvider"
+    },
+    {
+      "glob": "META-INF/services/java.nio.channels.spi.SelectorProvider"
+    },
+    {
+      "glob": "META-INF/services/java.sql.Driver"
+    },
+    {
+      "glob": "META-INF/services/java.time.zone.ZoneRulesProvider"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.parsers.SAXParserFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.camel.spi.ContextServicePlugin"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.internal.binary.BinariesFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.internal.binary.builder.BinaryObjectBuildersFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.internal.binary.streams.BinaryStreamsFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.internal.management.api.CommandsProvider"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.internal.plugin.IgniteLogInfoProvider"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.marshaller.MarshallersFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.ignite.plugin.PluginProvider"
+    },
+    {
+      "glob": "META-INF/services/org.slf4j.spi.SLF4JServiceProvider"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/Injector"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/TypeConverterLoader"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/UberTypeConverterLoader"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/cli-connector-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/component/http"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/http-component"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/http-endpoint"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/simple-language"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/vertx-component"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/vertx-endpoint"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/configurer/vertx-eventbus-component"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/debugger-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/dev-console/default-registry"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/exchange-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/headers-map-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/health-check/default-registry"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/internal-processor-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/language/simple"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/lru-cache-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/management/ManagementStrategyFactory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/model-reifier-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/processor-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/properties-component-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/properties-source-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/reactive-executor"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/startup-step-recorder"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/thread-factory-listener"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/thread-pool-factory"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/variable-repository/global"
+    },
+    {
+      "glob": "META-INF/services/org/apache/camel/variable-repository/route"
+    },
+    {
+      "glob": "META-INF/vertx/vertx-version.txt"
+    },
+    {
+      "glob": "aviator.av"
+    },
+    {
+      "glob": "aviator_functions.config"
+    },
+    {
+      "glob": "config/*.yaml"
+    },
+    {
+      "glob": "dashboard/**"
+    },
+    {
+      "glob": "ignite.properties"
+    },
+    {
+      "module": "jdk.jfr",
+      "glob": "jdk/jfr/internal/query/view.ini"
+    },
+    {
+      "module": "jdk.jfr",
+      "glob": "jdk/jfr/internal/types/metadata.bin"
+    },
+    {
+      "glob": "jndi.properties"
+    },
+    {
+      "glob": "logback-test.scmo"
+    },
+    {
+      "glob": "logback-test.xml"
+    },
+    {
+      "glob": "logback.scmo"
+    },
+    {
+      "glob": "logback.xml"
+    },
+    {
+      "glob": "org-apache-calcite-jdbc.properties"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/Injector"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/cli-connector-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/configurer/simple-language"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/configurer/vertx-eventbus-component"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/debugger-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/dev-console/default-registry"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/exchange-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/headers-map-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/management/ManagementStrategyFactory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/model-reifier-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/properties-source-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/reactive-executor"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/startup-step-recorder"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/thread-factory-listener"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/thread-pool-factory"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/variable-repository/global"
+    },
+    {
+      "glob": "org/apache/camel/util/META-INF/services/org/apache/camel/variable-repository/route"
+    },
+    {
+      "glob": "org/apache/hc/client5/version.properties"
+    },
+    {
+      "glob": "org/publicsuffix/list/effective_tld_names.dat"
+    },
+    {
+      "glob": "saffron.properties"
+    },
+    {
+      "glob": "vertx-default-jul-logging.properties"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用。
+igniteStandalone:
+  instanceName: "taiyi-fallback-standalone"
+  clientMode: false
+  peerClassLoadingEnabled: false
+  metricsLogFrequency: 60000
+  deployMode: "STANDALONE"
+  authenticationEnabled: false
+
+  communicationSpi:
+    messageQueueLimit: 1024
+    slowClientQueueLimit: 100
+
+  dataStorageConfiguration:
+    defaultDataRegionConfiguration:
+      name: "default"
+      initialSize: 268435456
+      maxSize: 1073741824
+      persistenceEnabled: true
+      metricsEnabled: false
+
+    # WAL 调优：降低预分配段占用的磁盘空间（默认 10 段 x 64MB = 640MB/节点）
+    walSegmentSize: 16777216
+    walSegments: 4
+    walMode: "LOG_ONLY"
+    maxWalArchiveSize: 134217728
+
+  cacheConfiguration:
+    ownedSessions:
+      # 64 fixed quota buckets share these totals; content bytes do not measure total JVM/native memory.
+      publicationCapacity:
+        maxPendingPublications: 65536
+        maxPendingBytes: 268435456
+        maxReceiptSlots: 1048576
+        maxCompletedWillMarkers: 65536
+      headers:
+        name: "SESSION_HEADERS_V2"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+      subscriptions:
+        name: "SESSION_SUBSCRIPTIONS_V2"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+      inflight:
+        name: "SESSION_INFLIGHT_V2"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+      cleanup:
+        name: "SESSION_CLEANUP_V2"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+      publications:
+        name: "PUBLICATIONS_V1"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+      receipts:
+        name: "INBOUND_QOS2_RECEIPTS_V1"
+        cacheMode: "PARTITIONED"
+        backups: 0
+        atomicityMode: "TRANSACTIONAL"
+        writeSynchronizationMode: "FULL_SYNC"
+        statisticsEnabled: true
+    clients:
+      name: "CLIENTS"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+
+    sessions:
+      name: "SESSIONS"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+      expiryPolicy:
+        type: "ACCESSED"
+        duration: 86400000
+      statisticsEnabled: true
+
+    subscriptions:
+      name: "SUBSCRIPTIONS"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_ASYNC"
+      statisticsEnabled: true
+
+    retainedMessages:
+      name: "RETAINED_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+
+    inflightMessages:
+      name: "INFLIGHT_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_ASYNC"
+      expiryPolicy:
+        type: "CREATED"
+        duration: 60000
+
+    loginAuth:
+      name: "LOGIN_AUTH"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+
+    publishAcl:
+      name: "PUBLISH_ACL"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+
+    subscribeAcl:
+      name: "SUBSCRIBE_ACL"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+
+    rules:
+      name: "RULES"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+
+    actionConfigs:
+      name: "ACTION_CONFIGS"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+
+    connectorConfigs:
+      name: "CONNECTOR_CONFIGS"
+      cacheMode: "PARTITIONED"
+      backups: 0
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true

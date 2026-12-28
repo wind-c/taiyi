@@ -1,0 +1,331 @@
+----------------------------Consumer Connector------------------------------
+val kafkaConsumerConfig = ConnectorConfig(
+  id = "kafka-consumer-1",
+  name = "Kafka Consumer Connector",
+  type = ConnectorType.KAFKA_CONSUMER,
+  configParams = mapOf(
+    "brokers" to "localhost:9092",
+    "topic" to "my-topic",
+    "groupId" to "my-consumer-group",
+    "autoOffsetReset" to "earliest",
+    "maxPollRecords" to "100",
+    "pollTimeoutMs" to "5000",
+    "consumersCount" to "1"
+  )
+)
+
+val rabbitmqConsumerConfig = ConnectorConfig(
+    id = "rabbitmq-to-eventbus",
+    name = "RabbitMQ to EventBus Connector",
+    type = ConnectorType.RABBITMQ_CONSUMER,
+    configParams = mapOf(
+        "exchangeName" to "user-exchange",
+        "queueName" to "user-queue",
+        "routingKey" to "user.update",
+        "eventBusAddress" to "user.updates",
+        "hostname" to "localhost",
+        "portNumber" to "5672",
+        "username" to "guest",
+        "password" to "guest",
+        "autoDeclare" to "true",
+    )
+)
+
+val rocketmqConsumerConfig = ConnectorConfig(
+    id = "rocketmq-to-eventbus",
+    name = "RocketMQ to EventBus Connector",
+    type = ConnectorType.ROCKETMQ_CONSUMER,
+    configParams = mapOf(
+        "topic" to "user-events",
+        "consumerGroup" to "eventbus-consumer",
+        "namesrvAddr" to "localhost:9876",
+        "eventBusAddress" to "user.updates",
+        "subscribeTags" to "*",
+        "accessKey" to "your-access-key",
+        "secretKey" to "your-secret-key"
+    )
+)
+
+val pulsarConsumerConfig = ConnectorConfig(
+    id = "pulsar-consumer-1",
+    name = "Pulsar Consumer",
+    type = ConnectorType.PULSAR_CONSUMER,
+    configParams = mapOf(
+        "persistence" to "persistent",
+        "tenant" to "public",
+        "namespace" to "default",
+        "topic" to "my-topic",
+        "serviceUrl" to "pulsar://localhost:6650",
+        "subscriptionName" to "my-subscription",
+        "subscriptionType" to "SHARED",
+        "consumerName" to "my-consumer",
+        "numberOfConsumers" to "3",
+        "subscriptionInitialPosition" to "LATEST"
+    )
+)
+
+val natsConsumerConfig = ConnectorConfig(
+    id = "nats-consumer",
+    name = "NATS Consumer",
+    type = ConnectorType.NATS_CONSUMER,
+    configParams = mapOf(
+        "topic" to "user.events",
+        "servers" to "localhost:4222",
+        "queueName" to "my-queue",
+        "maxMessages" to "100",
+        "poolSize" to "5",
+        "connectionTimeout" to "5000",
+        "reconnectTimeWait" to "3000",
+        "maxReconnectAttempts" to "10"
+    )
+)
+
+----------------------------Producer Connector------------------------------
+
+val kafkaProducerConfig = ConnectorConfig(
+  id = "kafka-producer-1",
+  name = "Kafka Producer Connector",
+  type = ConnectorType.KAFKA_PRODUCER,
+  configParams = mapOf(
+    "brokers" to "localhost:9092",
+    "topic" to "my-topic",
+    "propertiesRef" to "myKafkaProducerComponent",
+    "partitionKey" to "key1",
+    "acks" to "all",
+    "batchSize" to "16384",
+    "lingerMs" to "5",
+    "retries" to "3",
+    "compressionType" to "gzip"
+  )
+)
+
+val pgConfig = ConnectorConfig(
+  id = "postgres-prod",
+  name = "Production PostgreSQL",
+  type = ConnectorType.POSTGRESQL,
+  configParams = mapOf(
+    "url" to "jdbc:postgresql://localhost:5432/mydb",
+    "dataSourceRef" to "prodPostgresDataSource",
+    "username" to "postgres",
+    "password" to "password",
+    "sql" to "SELECT * FROM users WHERE id = #id",
+    "currentSchema" to "public",
+    "maximumPoolSize" to "20",
+    "minimumIdle" to "5"
+  )
+)
+
+val sql = "INSERT INTO users (name, email, age) VALUES (:#name, :#email, :#age)"
+val sql = "UPDATE users SET name = :#name, email = :#email WHERE id = :#id"
+val sql = "DELETE FROM users WHERE id = :#id AND status = :#status"
+
+val mysqlConfig = ConnectorConfig(
+  id = "mysql-prod",
+  name = "Production MySQL",
+  type = ConnectorType.MYSQL,
+  configParams = mapOf(
+    "url" to "jdbc:mysql://localhost:3306/mydb",
+    "dataSourceRef" to "prodMysqlDataSource",
+    "username" to "prod_user",
+    "password" to "prod_password",
+    "sql" to "SELECT * FROM users WHERE id = #id",
+    // 连接池配置
+    "maximumPoolSize" to "20",
+    "minimumIdle" to "5",
+    "connectionTimeout" to "30000",
+    "idleTimeout" to "600000",
+    "maxLifetime" to "1800000",
+    "poolName" to "prod-mysql-pool"
+  )
+)
+
+val redisConfig = ConnectorConfig(
+  id = "redis-1",
+  name = "Redis SET Connector",
+  type = ConnectorType.REDIS,
+  configParams = mapOf(
+    "redisRef" to "myRedisTemplate",
+    "host" to "localhost",
+    "port" to "6379",
+    "command" to "SET",
+    "key" to "testKey",
+    "password" to "yourPassword", // 可选
+    "database" to "0" // 可选
+  )
+)
+
+val redisConfig = ConnectorConfig(
+  id = "redis-2",
+  name = "Redis HSET Connector",
+  type = ConnectorType.REDIS,
+  configParams = mapOf(
+    "redisRef" to "myRedisTemplate",
+    "host" to "localhost",
+    "port" to "6379",
+    "command" to "SET",
+    "key" to "testKey",
+    "field" to "name",
+    "password" to "yourPassword", // 可选
+    "database" to "0" // 可选
+  )
+)
+
+val mongodbConfig = ConnectorConfig(
+  id = "mongodb-1",
+  name = "MongoDB Connector",
+  type = ConnectorType.MONGODB,
+  configParams = mapOf(
+    "connectionUri" to "mongodb://localhost:27017",
+    "database" to "mydb",
+    "collection" to "mycollection",
+    "operation" to "INSERT",  // "UPDATE"
+    "username" to "user",
+    "password" to "pass"
+  )
+)
+// MONGODB INSERT: mapOf("name" to "张三", "email" to "zhang@example.com", "age" to 25)
+// MONGODB UPDATE: mapOf("_id" to 123, "name" to "李四", "email" to "li@example.com")
+
+val mqttConfig = ConnectorConfig(
+  id = "mqtt-1",
+  name = "MQTT Connector",
+  type = ConnectorType.MQTT_FORWARD,
+  configParams = mapOf(
+    "brokerUrl" to "tcp://localhost:1883",
+    "topic" to "test/topic",
+    "clientId" to "testClient",
+    "username" to "user",
+    "password" to "pass",
+    "qos" to "1",
+    "retained" to "false"
+  )
+)
+
+val pulsarConfig = ConnectorConfig(
+  id = "pulsar-1",
+  name = "Pulsar Connector",
+  type = ConnectorType.PULSAR,
+  configParams = mapOf(
+    "serviceUrl" to "pulsar://localhost:6650",
+    "topic" to "my-topic",
+    "persistence" to "persistent",
+    "tenant" to "public",
+    "namespace" to "default",
+    "subscriptionName" to "my-subscription",
+    "subscriptionType" to "SHARED",
+    "authenticationClass" to "org.apache.pulsar.client.impl.auth.AuthenticationToken",  // 可选认证
+    "authenticationParams" to "token:your-auth-token"  // 可选认证参数
+  )
+)
+
+val httpConfig = ConnectorConfig(
+  id = "http-1",
+  name = "HTTP Connector",
+  type = ConnectorType.HTTP,
+  configParams = mapOf(
+    "url" to "//localhost:8080/api/test",
+    "method" to "POST",
+    "contentType" to "application/json",
+    "timeout" to "30000"
+  )
+)
+
+val coapConfig = ConnectorConfig(
+  id = "coap-1",
+  name = "CoAP Connector",
+  type = ConnectorType.COAP,
+  configParams = mapOf(
+    "uri" to "coap://localhost:5683/resource",
+    "method" to "GET",
+    "coapMethod" to "GET",
+    "observe" to "false",
+    "blockSize" to "1024",
+    "accept" to "application/json"
+  )
+)
+
+val influxdb2Config = ConnectorConfig(
+  id = "influxdb2-1",
+  name = "InfluxDB2 Connector",
+  type = ConnectorType.INFLUXDB2,
+  configParams = mapOf(
+    "url" to "http://localhost:8086",
+    "org" to "my-org",
+    "bucket" to "my-bucket",
+    "token" to "my-token",
+    "operation" to "INSERT",
+    "precision" to "ns"
+  )
+)
+
+val rabbitmqConfig = ConnectorConfig(
+  id = "rabbitmq-1",
+  name = "RabbitMQ Connector",
+  type = ConnectorType.RABBITMQ,
+  configParams = mapOf(
+    "exchangeName" to "my-exchange",
+    "routingKey" to "my.routing.key",
+    "queueName" to "my-queue",
+    "hostname" to "localhost",
+    "portNumber" to "5672",
+    "username" to "guest",
+    "password" to "guest",
+    "autoDeclare" to "true"
+  )
+)
+
+val rocketmqConfig = ConnectorConfig(
+  id = "rocketmq-1",
+  name = "RocketMQ Connector",
+  type = ConnectorType.ROCKETMQ,
+  configParams = mapOf(
+    "namesrvAddr" to "localhost:9876",
+    "topic" to "my-topic",
+    "producerGroup" to "my-producer-group",
+    "consumerGroup" to "my-consumer-group",
+    "accessKey" to "your-access-key",        // RocketMQ ACL 访问密钥
+    "secretKey" to "your-secret-key"         // RocketMQ ACL 秘密密钥
+  )
+)
+
+val natsConfig = ConnectorConfig(
+  id = "nats-1",
+  name = "NATS Connector",
+  type = ConnectorType.NATS,
+  configParams = mapOf(
+    "servers" to "nats://localhost:4222",
+    "subject" to "my-subject",
+    "queueName" to "my-queue"
+  )
+)
+
+val elasticsearchConfig = ConnectorConfig(
+  id = "elasticsearch-1",
+  name = "Elasticsearch Connector",
+  type = ConnectorType.ELASTICSEARCH,
+  configParams = mapOf(
+    "clusterName" to "my-cluster",
+    "indexName" to "my-index",
+    "hostAddresses" to "http://localhost:9200",
+    "operation" to "INDEX",
+    "username" to "elastic",
+    "password" to "changeme",
+    "enableSSL" to "false"
+  )
+)
+
+val prometheusConfig = ConnectorConfig(
+  id = "prometheus-1",
+  name = "Prometheus Connector",
+  type = ConnectorType.PROMETHEUS,
+  configParams = mapOf(
+    "serverUrl" to "http://localhost:9090",
+    "metricName" to "my_custom_metric",
+    "metricType" to "COUNTER",
+    "help" to "My custom metric",
+    "labels" to "service=myapp,environment=prod"
+  )
+)
+
+
+

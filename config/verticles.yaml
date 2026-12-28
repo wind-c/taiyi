@@ -1,0 +1,31 @@
+# Taiyi 外部权威配置：Verticle 部署参数。
+verticles:
+  main:
+    instances: 1
+    ha: true
+
+  connection:
+    instances: 2                # MQTT 接入实例数，可按机器核心数调整
+    workerPoolSize: 20
+    threadingModel: "event_loop"
+
+  remote:
+    instances: 1
+    workerPoolSize: 20
+    threadingModel: "event_loop"
+
+  sharding:
+    instances: 1                # sharding 模式下通常保持 1，避免重复装配 handler
+    workerPoolSize: 20
+    threadingModel: "event_loop"
+
+  api:
+    instances: 1
+    workerPoolSize: 20
+    threadingModel: "event_loop"
+
+  rules:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "worker"    # 规则引擎包含阻塞初始化，建议 worker
+    maxInFlight: 8192           # 规则事件在途上限；超过后丢弃并记录 rule.engine.events.dropped

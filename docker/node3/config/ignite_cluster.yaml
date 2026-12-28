@@ -1,0 +1,105 @@
+# Apache Ignite configuration - Docker cluster mode (no persistence)
+igniteCluster:
+  instanceName: "taiyi-cluster"
+  clientMode: false
+  peerClassLoadingEnabled: false
+  metricsLogFrequency: 0
+  authenticationEnabled: false
+
+  discoverySpi:
+    type: "IP"
+    ipAddresses:
+      - "taiyi-node-1:47500"
+      - "taiyi-node-2:47500"
+      - "taiyi-node-3:47500"
+
+  communicationSpi:
+    messageQueueLimit: 1024
+    slowClientQueueLimit: 100
+
+  dataStorageConfiguration:
+    defaultDataRegionConfiguration:
+      name: "default"
+      initialSize: 67108864
+      maxSize: 536870912
+      persistenceEnabled: false
+      metricsEnabled: false
+
+  cacheConfiguration:
+    clients:
+      name: "CLIENTS"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+      statisticsEnabled: true
+    sessions:
+      name: "SESSIONS"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+      statisticsEnabled: true
+    subscriptions:
+      name: "SUBSCRIPTIONS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_ASYNC"
+      statisticsEnabled: true
+    retainedMessages:
+      name: "RETAINED_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    inflightMessages:
+      name: "INFLIGHT_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_ASYNC"
+      statisticsEnabled: true
+    loginAuth:
+      name: "LOGIN_AUTH"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    publishAcl:
+      name: "PUBLISH_ACL"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    subscribeAcl:
+      name: "SUBSCRIBE_ACL"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    rules:
+      name: "RULES"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    actionConfigs:
+      name: "ACTION_CONFIGS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true
+    connectorConfigs:
+      name: "CONNECTOR_CONFIGS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+      statisticsEnabled: true

@@ -1,0 +1,24 @@
+# Taiyi 外部权威配置：指标采集参数。
+metrics:
+  enabled: false                # 需要 Prometheus/JMX 时再开启
+  port: 9090
+  path: "/metrics"
+
+  registries:
+    - prometheus
+    - jmx
+
+  exporters:
+    - prometheus:
+        endpoint: "/metrics"
+        includeJvmMetrics: true
+    - graphite:
+        host: "${GRAPHITE_HOST:localhost}"
+        port: 2003
+        prefix: "taiyi.mqtt.broker"
+
+  tags:
+    application: "taiyi-mqtt-broker"
+    version: "1.0.0"
+    environment: "${ENVIRONMENT:development}"
+    datacenter: "${DATACENTER:dc1}"

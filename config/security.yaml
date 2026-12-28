@@ -1,0 +1,26 @@
+# Taiyi 外部权威配置：认证与授权参数。
+# 当前示例用户仅适用于显式 -Denvironment=development；严格 profile 拒绝这些 seed 密码。
+# 实际 MQTT ACL 开关为 mqtt.checkAuthorization，以下 authorization.enabled 不能替代它。
+security:
+  authentication:
+    providers:
+      - type: "memory"
+        config:
+          users:
+            - username: "admin"
+              password: "admin123"
+              roles: ["admin"]
+            - username: "client"
+              password: "client123"
+              roles: ["client"]
+
+  authorization:
+    enabled: false
+    defaultPolicy: "ALLOW"
+    rules:
+      - pattern: "sensor/+/data"
+        permissions: ["PUBLISH", "SUBSCRIBE"]
+        roles: ["sensor-client"]
+      - pattern: "device/+/command"
+        permissions: ["PUBLISH"]
+        roles: ["control-system"]

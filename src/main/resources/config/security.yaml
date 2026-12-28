@@ -1,0 +1,20 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用。
+# 当前示例用户仅适用于显式 -Denvironment=development；严格 profile 拒绝这些 seed 密码。
+# 实际 MQTT ACL 开关为 mqtt.checkAuthorization，以下 authorization.enabled 不能替代它。
+security:
+  authentication:
+    providers:
+      - type: "memory"
+        config:
+          users:
+            - username: "admin"
+              password: "admin123"
+              roles: ["admin"]
+            - username: "client"
+              password: "client123"
+              roles: ["client"]
+
+  authorization:
+    enabled: false
+    defaultPolicy: "ALLOW"
+    rules: []

@@ -1,0 +1,29 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用。
+# 当前为开发示例，须显式选择 -Denvironment=development；严格 profile 必须开启 HTTPS 并提供安全 JWT。
+# JWT_SECRET 未注入时的示例默认值会被严格 profile 拒绝。
+api:
+  port: 8081
+  ssl:
+    enabled: false
+    keyStore: "certs/keystore.jks"
+    keyStorePassword: "${KEYSTORE_PASSWORD:changeit}"
+
+  cors:
+    enabled: true
+    allowedOrigins: ["*"]
+    allowedMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    allowedHeaders: ["Content-Type", "Authorization"]
+    allowCredentials: false
+    maxAge: 3600
+
+  jwt:
+    secret: "${JWT_SECRET:change-this-fallback-jwt-secret-before-production}"
+    expirationTime: 3600000
+    issuer: "taiyi-mqtt-broker"
+    audience: "taiyi-clients"
+    algorithm: "HS256"
+
+  rateLimit:
+    enabled: false
+    requestsPerSecond: 100
+    burstSize: 200

@@ -1,0 +1,51 @@
+# Build outputs
+.gradle/
+.kotlin/
+build/
+out/
+target/
+*.class
+*.hprof
+
+# IDE and tooling
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vertx/
+.worktrees/
+.scratch/
+.omx/
+.qoder/
+.codeartsdoer/
+
+# Runtime data and local state
+logs/
+/ignite/
+local.properties
+nul
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local secrets and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local artifacts
+/taiyi-*-all.jar

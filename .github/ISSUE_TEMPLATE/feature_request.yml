@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an enhancement or new capability for Taiyi.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or API you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternative designs you considered.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - MQTT protocol / transport
+        - Session / persistence / QoS
+        - Cluster / sharding
+        - Rule engine / connectors
+        - REST API / Dashboard
+        - Docker / Kubernetes / operations
+        - GraalVM Native Image
+        - Documentation / tooling
+        - Other
+    validations:
+      required: true

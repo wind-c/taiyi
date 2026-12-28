@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible problem with Taiyi.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not report security vulnerabilities here. See `SECURITY.md` in the repository root for private reporting.
+        Remove credentials, tokens, private endpoints, and sensitive payloads from logs and configuration before posting.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal configuration, commands, and steps to reproduce the issue.
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment mode
+      options:
+        - Standalone JVM
+        - Standalone GraalVM Native Image
+        - Cluster full mode
+        - Cluster sharding mode
+        - Docker Compose
+        - Kubernetes
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, JDK/GraalVM version, Taiyi version or commit, and relevant dependency versions.
+      placeholder: |
+        OS:
+        JDK:
+        Taiyi version/commit:
+        Rule engine / connectors:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Redacted logs or stack traces. Do not include secrets or personal data.
+      render: text
+    validations:
+      required: false

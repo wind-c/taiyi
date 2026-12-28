@@ -1,0 +1,27 @@
+# Taiyi 外部权威配置：日志输出参数。
+logging:
+  level:
+    root: "WARN"
+    com.wind.taiyi: "INFO"       # 业务日志建议保留 INFO
+    io.vertx: "WARN"
+    org.apache.ignite: "ERROR"
+    org.apache.camel: "WARN"
+    io.micrometer: "WARN"
+
+  appenders:
+    console:
+      enabled: true
+      pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file:
+      enabled: true
+      path: "logs/taiyi-mqtt-broker.log"
+      maxFileSize: "100MB"
+      maxHistory: 30
+      totalSizeCap: "2GB"
+      pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    async:
+      enabled: true
+      queueSize: 16384
+      discardingThreshold: 0
+      includeCallerData: false
+      neverBlock: true

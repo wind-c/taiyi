@@ -1,0 +1,147 @@
+# Taiyi MQTT Broker - Example Configuration
+# This file demonstrates the configuration structure for the Taiyi MQTT broker
+
+# Vert.x configuration
+vertx:
+  cluster:
+    enabled: true
+    clusterMode: "full"  # Options: "full", "sharding"
+    clusterManager: "ignite"  # Supported: "ignite"
+    nodeId: "node-1"
+    sharding:
+      enabled: false
+      shardKeyLevels: 3
+  storageType: "ignite"  # Supported: "ignite"
+  eventBusOptions:
+    clusterPort: 15701
+    clusterHost: "localhost"
+  workerPoolSize: 32
+  eventLoopPoolSize: 4
+
+# Verticle configuration
+verticles:
+  main:
+    instances: 1
+  connection:
+    instances: 1
+  remote:
+    instances: 1
+  sharding:
+    instances: 1
+  retained:
+    instances: 1
+  api:
+    instances: 1
+  rules:
+    instances: 1
+
+# MQTT Server configuration
+mqtt:
+  tcp:
+    port: 1883
+    host: "0.0.0.0"
+  websocket:
+    port: 8083
+    host: "0.0.0.0"
+    path: "/mqtt"
+  maxMessageSize: 268435456  # 256MB
+  maxReceivePending: 65535
+  maxTopicAlias: 65535
+  allowAnonymous: false
+  sessionTimeout: 3600  # 1 hour
+
+# Metrics configuration
+metrics:
+  enabled: true
+  port: 9090
+  path: "/metrics"
+  registries:
+    - "prometheus"
+  exporters: []
+  tags:
+    service: "taiyi-mqtt-broker"
+    environment: "production"
+
+# Tracing configuration
+tracing:
+  enabled: false
+  serviceName: "taiyi-mqtt-broker"
+  endpoint: "http://localhost:4317"
+  sampleRate: 1.0
+  headers: {}
+
+# Ignite cluster configuration
+igniteCluster:
+  discoverySpi:
+    local:
+      localHost: "127.0.0.1"
+  communicationSpi:
+    local:
+      localPort: 47500
+  cacheConfiguration:
+    defaultCacheConfiguration:
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_SYNC"
+      cacheMode: "PARTITIONED"
+      backups: 1
+
+# Ignite standalone configuration
+igniteStandalone:
+  discoverySpi:
+    local:
+      localHost: "127.0.0.1"
+  communicationSpi:
+    local:
+      localPort: 47500
+  cacheConfiguration:
+    defaultCacheConfiguration:
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_SYNC"
+      cacheMode: "LOCAL"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "text"  # Options: "text", "json"
+  consoleEnabled: true
+  fileEnabled: true
+  jsonFileEnabled: true
+
+# Security configuration
+security:
+  authentication:
+    type: "local"  # Options: "local", "redis", "mysql"
+    username: "admin"
+    password: "admin123"
+  authorization:
+    type: "local"
+    enabled: true
+
+# API Server configuration
+api:
+  port: 8080
+  host: "0.0.0.0"
+  corsEnabled: true
+  corsOrigins:
+    - "*"
+  jwt:
+    secret: "${JWT_SECRET}"
+
+# Integrations configuration
+integrations:
+  kafka:
+    enabled: false
+    bootstrapServers: "localhost:9092"
+  redis:
+    enabled: false
+    host: "localhost"
+    port: 6379
+  mysql:
+    enabled: false
+    jdbcUrl: "jdbc:mysql://localhost:3306/taiyi"
+    username: "root"
+    password: "password"
+  elasticsearch:
+    enabled: false
+    hosts:
+      - "localhost:9200"

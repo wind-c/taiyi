@@ -1,0 +1,10 @@
+Taiyi MQTT Broker
+Copyright 2026 wind
+
+Licensed under the Apache License, Version 2.0.
+Maintainer: wind <573966@qq.com>
+
+This product includes third-party open-source software.
+Third-party components remain under their respective licenses; see the
+dependency declarations in build.gradle.kts and the bundled license files
+under src/main/resources/META-INF/licenses/.

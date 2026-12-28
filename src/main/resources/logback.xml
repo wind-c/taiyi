@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!--
+        Bootstrap configuration only. At runtime, config/logging.yaml is applied by
+        LoggingConfigurator (levels, appenders, rolling policy). Keep these defaults
+        non-blocking so early startup logs cannot stall the application.
+    -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/taiyi-mqtt-broker.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/taiyi-mqtt-broker.log.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>2GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="ASYNC_CONSOLE" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="CONSOLE"/>
+        <queueSize>16384</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>true</neverBlock>
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="FILE"/>
+        <queueSize>16384</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>true</neverBlock>
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <logger name="com.wind.taiyi" level="INFO"/>
+    <logger name="io.vertx" level="WARN"/>
+    <logger name="org.apache.ignite" level="ERROR"/>
+
+    <!-- Suppress Ignite internal log noise during cluster topology changes -->
+    <logger name="org.apache.ignite.spi.communication.tcp.TcpCommunicationSpi" level="OFF"/>
+    <logger name="org.apache.ignite.internal.processors.cache.query" level="ERROR"/>
+    <logger name="org.apache.ignite.internal.managers.collision" level="ERROR"/>
+    <logger name="org.apache.ignite.internal.pagemem" level="ERROR"/>
+    <logger name="org.apache.ignite.internal.processors.cache.distributed" level="ERROR"/>
+    <logger name="org.apache.ignite.internal.processors.query" level="ERROR"/>
+    <logger name="io.micrometer.prometheus" level="ERROR"/>
+    <logger name="io.micrometer.core" level="ERROR"/>
+
+    <logger name="org.apache.camel" level="WARN"/>
+
+    <root level="WARN">
+        <appender-ref ref="ASYNC_CONSOLE"/>
+        <appender-ref ref="ASYNC_FILE"/>
+    </root>
+</configuration>

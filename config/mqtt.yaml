@@ -1,0 +1,35 @@
+# Taiyi 外部权威配置：MQTT 接入参数。
+# 当前为开发示例，须显式选择 -Denvironment=development；默认及自定义 profile 执行严格校验。
+# 严格 profile 必须关闭匿名、开启 checkAuthorization，并为 TCP/WebSocket 同时启用 TLS。
+mqtt:
+  tcp:
+    host: "0.0.0.0"
+    port: 1883
+    ssl:
+      enabled: false
+      keyStore: "certs/keystore.jks"
+      keyStorePassword: "${KEYSTORE_PASSWORD:changeit}"
+      trustStore: "certs/truststore.jks"
+      trustStorePassword: "${TRUSTSTORE_PASSWORD:changeit}"
+
+  websocket:
+    host: "0.0.0.0"
+    port: 8883
+    path: "/mqtt"
+    ssl:
+      enabled: false
+
+  allowAnonymous: true          # 严格 profile 必须为 false
+  checkAuthorization: false     # 实际 MQTT ACL 开关；严格 profile 必须为 true
+  maxMessageSize: 8192
+  keepAliveTimeout: 60
+  maxClientIdLength: 128
+  maxConnections: 1000
+  connectionTimeout: 30000
+  maxTopicAlias: 10
+  maxReceivePending: 10000
+  subscriptionQuota: 20
+  rateLimit:
+    enabled: false
+    maxMessagesPerSecond: 100
+    rejectThreshold: 3

@@ -1,0 +1,167 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taiyi-mqtt-broker
+  namespace: taiyi-mqtt
+  labels:
+    app: taiyi-mqtt-broker
+    version: v1.0.0
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: taiyi-mqtt-broker
+  template:
+    metadata:
+      labels:
+        app: taiyi-mqtt-broker
+        version: v1.0.0
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: taiyi-mqtt-broker
+          image: taiyi-mqtt-broker:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: mqtt-tcp
+              containerPort: 1883
+              protocol: TCP
+            - name: mqtt-ws
+              containerPort: 8883
+              protocol: TCP
+            - name: http-api
+              containerPort: 8080
+              protocol: TCP
+            - name: metrics
+              containerPort: 9090
+              protocol: TCP
+            - name: ignite-disc
+              containerPort: 47500
+              protocol: TCP
+            - name: ignite-comm
+              containerPort: 47100
+              protocol: TCP
+            - name: eventbus
+              containerPort: 5701
+              protocol: TCP
+          env:
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: CLUSTER_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: IGNITE_LOCAL_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: taiyi-secrets
+                  key: jwt-secret
+            - name: KEYSTORE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taiyi-secrets
+                  key: keystore-password
+            - name: TRUSTSTORE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taiyi-secrets
+                  key: truststore-password
+            - name: JAVA_OPTS
+              value: "-Xms256m -Xmx512m -Djava.net.preferIPv4Stack=true"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /app/config
+              readOnly: true
+            - name: tls-volume
+              mountPath: /app/certs
+              readOnly: true
+            - name: ignite-volume
+              mountPath: /app/ignite/work
+            - name: logs-volume
+              mountPath: /app/logs
+          resources:
+            requests:
+              memory: "768Mi"
+              cpu: "250m"
+            limits:
+              memory: "1536Mi"
+              cpu: "500m"
+          startupProbe:
+            exec:
+              command:
+                - curl
+                - --fail
+                - --silent
+                - --show-error
+                - --connect-timeout
+                - "1"
+                - --max-time
+                - "2"
+                - http://127.0.0.1:8082/health
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+          livenessProbe:
+            exec:
+              command:
+                - curl
+                - --fail
+                - --silent
+                - --show-error
+                - --connect-timeout
+                - "1"
+                - --max-time
+                - "2"
+                - http://127.0.0.1:8082/health
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command:
+                - curl
+                - --fail
+                - --silent
+                - --show-error
+                - --connect-timeout
+                - "1"
+                - --max-time
+                - "4"
+                - http://127.0.0.1:8082/ready
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+      volumes:
+        - name: config-volume
+          configMap:
+            name: taiyi-config
+        - name: tls-volume
+          secret:
+            secretName: taiyi-secrets
+            defaultMode: 0440
+            items:
+              - key: broker.p12
+                path: broker.p12
+              - key: truststore.p12
+                path: truststore.p12
+        - name: ignite-volume
+          emptyDir: {}
+        - name: logs-volume
+          emptyDir: {}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30

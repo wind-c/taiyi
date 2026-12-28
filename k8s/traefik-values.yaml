@@ -1,0 +1,14 @@
+ingressClass:
+  enabled: true
+  name: traefik
+  isDefaultClass: false
+
+providers:
+  kubernetesIngress:
+    enabled: true
+    crossProviderNamespaces:
+      - taiyi-mqtt
+    strictPrefixMatching: true
+  kubernetesCRD:
+    enabled: true
+    safeNaming: true

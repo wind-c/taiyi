@@ -1,0 +1,176 @@
+# Node 2 configuration - cluster mode
+vertx:
+  eventLoopPoolSize: 8
+  workerPoolSize: 16
+  storageType: "ignite"
+  eventBus:
+    host: "0.0.0.0"
+    port: 15701
+    clusterPublicHost: "taiyi-node-2"
+    clusterPublicPort: 15701
+  cluster:
+    enabled: true
+    nodeId: "taiyi-node-2"
+    ha: true
+    haGroup: "__TAIYI__"
+    quorumSize: 1
+    clusterManager: "ignite"
+    clusterMode: "sharding"
+
+mqtt:
+  tcp:
+    host: "0.0.0.0"
+    port: 1883
+  websocket:
+    host: "0.0.0.0"
+    port: 8883
+    path: "/mqtt"
+  allowAnonymous: true
+  checkAuthorization: false
+  maxMessageSize: 8192
+  keepAliveTimeout: 60
+  maxClientIdLength: 128
+  maxConnections: 1000
+  connectionTimeout: 30000
+
+api:
+  port: 8081
+  ssl:
+    enabled: false
+  cors:
+    enabled: true
+    allowedOrigins: ["*"]
+  jwt:
+    secret: "cluster-test-secret"
+    expirationTime: 3600000
+
+verticles:
+  main:
+    instances: 1
+    ha: true
+  connection:
+    instances: 2
+  sharding:
+    instances: 1
+  retained:
+    instances: 1
+  api:
+    instances: 1
+  rules:
+    instances: 1
+    workerPoolSize: 16
+    threadingModel: "worker"
+
+igniteCluster:
+  instanceName: "taiyi-cluster-2"
+  clientMode: false
+  peerClassLoadingEnabled: false
+  metricsLogFrequency: 0
+  authenticationEnabled: false
+  discoverySpi:
+    type: "IP"
+    ipAddresses:
+      - "taiyi-node-1:47500"
+      - "taiyi-node-2:47500"
+      - "taiyi-node-3:47500"
+  communicationSpi:
+    messageQueueLimit: 1024
+    slowClientQueueLimit: 100
+  dataStorageConfiguration:
+    defaultDataRegionConfiguration:
+      name: "default"
+      initialSize: 268435456
+      maxSize: 536870912
+      persistenceEnabled: false
+      metricsEnabled: false
+  cacheConfiguration:
+    clients:
+      name: "CLIENTS"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    sessions:
+      name: "SESSIONS"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    subscriptions:
+      name: "SUBSCRIPTIONS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_ASYNC"
+    retainedMessages:
+      name: "RETAINED_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "TRANSACTIONAL"
+      writeSynchronizationMode: "FULL_SYNC"
+    inflightMessages:
+      name: "INFLIGHT_MESSAGES"
+      cacheMode: "PARTITIONED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_ASYNC"
+    loginAuth:
+      name: "LOGIN_AUTH"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "FULL_SYNC"
+    publishAcl:
+      name: "PUBLISH_ACL"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    subscribeAcl:
+      name: "SUBSCRIBE_ACL"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    rules:
+      name: "RULES"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    actionConfigs:
+      name: "ACTION_CONFIGS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+    connectorConfigs:
+      name: "CONNECTOR_CONFIGS"
+      cacheMode: "REPLICATED"
+      backups: 1
+      atomicityMode: "ATOMIC"
+      writeSynchronizationMode: "PRIMARY_SYNC"
+
+metrics:
+  enabled: false
+
+tracing:
+  enabled: false
+
+logging:
+  level:
+    root: "WARN"
+    com.wind.taiyi: "INFO"
+    io.vertx: "WARN"
+    org.apache.ignite: "ERROR"
+
+security:
+  authentication:
+    providers: []
+  authorization:
+    enabled: false
+
+integrations:
+  kafka:
+    enabled: false
+

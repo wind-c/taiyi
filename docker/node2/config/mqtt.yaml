@@ -1,0 +1,33 @@
+# Docker 节点 MQTT 配置
+# 仅用于三节点开发测试，由 Compose 显式选择 -Denvironment=development。
+# 注意：config/ 下的文件会覆盖 jar 内置兜底配置，且 mqtt.yaml 在 vertx.yaml 之后加载，
+# 因此 mqtt 段以本文件为准。host 必须为 0.0.0.0，否则会绑定到容器 loopback，
+# 导致 Docker 端口转发（连接容器 eth0）无法访问。
+mqtt:
+  tcp:
+    host: "0.0.0.0"
+    port: 1883
+    ssl:
+      enabled: false
+
+  websocket:
+    host: "0.0.0.0"
+    port: 8883
+    path: "/mqtt"
+    ssl:
+      enabled: false
+
+  allowAnonymous: true
+  checkAuthorization: false
+  maxMessageSize: 8192
+  keepAliveTimeout: 60
+  maxClientIdLength: 128
+  maxConnections: 1000
+  connectionTimeout: 30000
+  maxTopicAlias: 10
+  maxReceivePending: 10000
+  subscriptionQuota: 20
+  rateLimit:
+    enabled: false
+    maxMessagesPerSecond: 100
+    rejectThreshold: 3

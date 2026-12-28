@@ -1,0 +1,29 @@
+# Taiyi 外部权威配置：REST API 与 JWT 参数。
+# 当前为开发示例，须显式选择 -Denvironment=development；严格 profile 必须开启 HTTPS 并提供安全 JWT。
+# jwt.secret 当前为字面量；环境注入须将其改为 ${JWT_SECRET} 或在所选 profile 中显式覆盖。
+api:
+  port: 8081
+  ssl:
+    enabled: false
+    keyStore: "certs/keystore.jks"
+    keyStorePassword: "${KEYSTORE_PASSWORD:changeit}"
+
+  cors:
+    enabled: true
+    allowedOrigins: ["*"]       # 生产环境请收敛到明确来源
+    allowedMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    allowedHeaders: ["Content-Type", "Authorization"]
+    allowCredentials: false
+    maxAge: 3600
+
+  jwt:
+    secret: "change-this-jwt-secret-before-production-use-please"
+    expirationTime: 3600000
+    issuer: "taiyi-mqtt-broker"
+    audience: "taiyi-clients"
+    algorithm: "HS256"
+
+  rateLimit:
+    enabled: false
+    requestsPerSecond: 100
+    burstSize: 200

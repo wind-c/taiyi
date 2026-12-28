@@ -1,0 +1,30 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用。
+verticles:
+  main:
+    instances: 1
+    ha: false
+
+  connection:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "event_loop"
+
+  remote:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "event_loop"
+
+  sharding:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "event_loop"
+
+  api:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "event_loop"
+
+  rules:
+    instances: 1
+    workerPoolSize: 10
+    threadingModel: "worker"

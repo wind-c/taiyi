@@ -1,0 +1,259 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taiyi-config
+  namespace: taiyi-mqtt
+data:
+  vertx.yaml: |
+    vertx:
+      eventLoopPoolSize: 4
+      workerPoolSize: 10
+      maxEventLoopExecuteTime: 2000000000
+      maxWorkerExecuteTime: 60000000000
+      preferNativeTransport: false
+      storageType: "ignite"
+      blockingTasks:
+        maxConcurrent: 8
+        maxQueued: 128
+      eventBus:
+        host: "0.0.0.0"
+        port: 5701
+        clusterPublicHost: "${CLUSTER_HOST}"
+        clusterPublicPort: 5701
+        sendBufferSize: 32768
+        receiveBufferSize: 32768
+      cluster:
+        enabled: true
+        nodeId: "${NODE_ID}"
+        ha: true
+        haGroup: "__TAIYI__"
+        quorumSize: 2
+        clusterManager: "ignite"
+        clusterMode: "full"
+
+  verticles.yaml: |
+    verticles:
+      main:
+        instances: 1
+      connection:
+        instances: 2
+        workerPoolSize: 20
+        threadingModel: "event_loop"
+      remote:
+        instances: 1
+        workerPoolSize: 10
+        threadingModel: "event_loop"
+      api:
+        instances: 1
+        workerPoolSize: 10
+        threadingModel: "event_loop"
+      rules:
+        instances: 1
+        workerPoolSize: 5
+        threadingModel: "worker"
+
+  mqtt.yaml: |
+    mqtt:
+      tcp:
+        host: "0.0.0.0"
+        port: 1883
+        ssl:
+          enabled: true
+          keyStore: "/app/certs/broker.p12"
+          keyStorePassword: "${KEYSTORE_PASSWORD}"
+          trustStore: "/app/certs/truststore.p12"
+          trustStorePassword: "${TRUSTSTORE_PASSWORD}"
+          clientAuth: "NONE"
+      websocket:
+        host: "0.0.0.0"
+        port: 8883
+        path: "/mqtt"
+        ssl:
+          enabled: true
+          keyStore: "/app/certs/broker.p12"
+          keyStorePassword: "${KEYSTORE_PASSWORD}"
+          trustStore: "/app/certs/truststore.p12"
+          trustStorePassword: "${TRUSTSTORE_PASSWORD}"
+          clientAuth: "NONE"
+      allowAnonymous: false
+      checkAuthorization: true
+      maxMessageSize: 8192
+      keepAliveTimeout: 60
+      maxClientIdLength: 128
+
+  api.yaml: |
+    api:
+      port: 8080
+      ssl:
+        enabled: true
+        keyStore: "/app/certs/broker.p12"
+        keyStorePassword: "${KEYSTORE_PASSWORD}"
+        trustStore: "/app/certs/truststore.p12"
+        trustStorePassword: "${TRUSTSTORE_PASSWORD}"
+        clientAuth: "NONE"
+      jwt:
+        secret: "${JWT_SECRET}"
+        expirationTime: 3600000
+
+  health.yaml: |
+    health:
+      enabled: true
+      port: 8082
+      path: "/health"
+      readyPath: "/ready"
+      timeoutMs: 3000
+      cacheSeconds: 0
+      detailedOutput: false
+
+  limits.yaml: |
+    storageLimits:
+      retainedMessages:
+        maxEntries: 100000
+        maxBytes: 268435456
+      publishAcl:
+        maxEntries: 100000
+      subscribeAcl:
+        maxEntries: 100000
+      rules:
+        maxEntries: 10000
+      actionConfigs:
+        maxEntries: 10000
+      connectorConfigs:
+        maxEntries: 10000
+
+  metrics.yaml: |
+    metrics:
+      enabled: true
+      host: "localhost"
+      port: 9090
+      path: "/metrics"
+      registries:
+        - prometheus
+
+  security.yaml: |
+    security:
+      authentication:
+        # MQTT authenticates against LOGIN_AUTH; initialize users through the management API.
+        # Replace the bundled development seeds without requiring a deployment seed Secret.
+        providers: []
+
+  ignite_cluster.yaml: |
+    igniteCluster:
+      instanceName: "${NODE_ID}"
+      clientMode: false
+      peerClassLoadingEnabled: false
+      metricsLogFrequency: 0
+      authenticationEnabled: false
+
+      discoverySpi:
+        type: "IP"
+        ipAddresses:
+          - "taiyi-cluster-service.taiyi-mqtt.svc.cluster.local:47500"
+
+      communicationSpi:
+        messageQueueLimit: 1024
+        slowClientQueueLimit: 100
+
+      dataStorageConfiguration:
+        defaultDataRegionConfiguration:
+          name: "default"
+          initialSize: 268435456
+          maxSize: 536870912
+          # Preserve the existing in-memory contract: replicas do not provide restart durability.
+          persistenceEnabled: false
+          metricsEnabled: false
+
+        # WAL 调优：仅在 persistenceEnabled: true 时生效
+        walSegmentSize: 16777216
+        walSegments: 4
+        walMode: "LOG_ONLY"
+        maxWalArchiveSize: 134217728
+
+      cacheConfiguration:
+        clients:
+          name: "CLIENTS"
+          cacheMode: "PARTITIONED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "PRIMARY_SYNC"
+          statisticsEnabled: true
+
+        sessions:
+          name: "SESSIONS"
+          cacheMode: "PARTITIONED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "PRIMARY_SYNC"
+          statisticsEnabled: true
+
+        subscriptions:
+          name: "SUBSCRIPTIONS"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_ASYNC"
+          statisticsEnabled: true
+
+        retainedMessages:
+          name: "RETAINED_MESSAGES"
+          cacheMode: "PARTITIONED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        inflightMessages:
+          name: "INFLIGHT_MESSAGES"
+          cacheMode: "PARTITIONED"
+          backups: 1
+          atomicityMode: "ATOMIC"
+          writeSynchronizationMode: "FULL_ASYNC"
+          statisticsEnabled: true
+
+        loginAuth:
+          name: "LOGIN_AUTH"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "ATOMIC"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        publishAcl:
+          name: "PUBLISH_ACL"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        subscribeAcl:
+          name: "SUBSCRIBE_ACL"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        rules:
+          name: "RULES"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        actionConfigs:
+          name: "ACTION_CONFIGS"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true
+
+        connectorConfigs:
+          name: "CONNECTOR_CONFIGS"
+          cacheMode: "REPLICATED"
+          backups: 1
+          atomicityMode: "TRANSACTIONAL"
+          writeSynchronizationMode: "FULL_SYNC"
+          statisticsEnabled: true

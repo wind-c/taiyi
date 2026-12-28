@@ -1,0 +1,29 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用。
+logging:
+  level:
+    root: WARN
+    com.wind.taiyi: INFO
+    io.vertx: WARN
+    org.apache.ignite: WARN
+    org.apache.camel: WARN
+    io.micrometer: WARN
+
+  appenders:
+    console:
+      enabled: true
+      pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+    file:
+      enabled: true
+      path: "logs/taiyi-mqtt-broker.log"
+      maxFileSize: "100MB"
+      maxHistory: 30
+      totalSizeCap: "2GB"
+      pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+    async:
+      enabled: true
+      queueSize: 16384
+      discardingThreshold: 0
+      includeCallerData: false
+      neverBlock: true

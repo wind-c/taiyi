@@ -1,0 +1,27 @@
+# 内置兜底配置：仅在外部 config/ 缺失时使用；正式部署请优先修改工作目录下的 config/*.yaml。
+vertx:
+  eventLoopPoolSize: 4
+  workerPoolSize: 10
+  maxEventLoopExecuteTime: 2000000000
+  maxWorkerExecuteTime: 60000000000
+  preferNativeTransport: false
+  storageType: "ignite"
+
+  blockingTasks:
+    maxConcurrent: 8
+    maxQueued: 128
+
+  eventBus:
+    host: "127.0.0.1"
+    port: 15701
+    sendBufferSize: 32768
+    receiveBufferSize: 32768
+  cluster:
+    enabled: false
+    nodeId: "taiyi-fallback-node"
+    ha: false
+    clusterManager: "ignite"
+    clusterMode: "sharding"
+    sharding:
+      shardKeyLevels: 2
+      virtualNodeCount: 150

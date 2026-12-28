@@ -1,0 +1,69 @@
+# Multi-node cluster test configuration
+# Explicit development mode for test fixtures; images retain their strict production default.
+# Usage: docker compose -f docker/docker-compose.yml up --build
+# Node 1: MQTT=18831, WS=8883, API=18081
+# Node 2: MQTT=18832, WS=8884, API=18082
+# Node 3: MQTT=18833, WS=8885, API=18083
+
+x-taiyi: &taiyi
+  image: taiyi-mqtt-broker:local
+  build:
+    context: ..
+    dockerfile: Dockerfile
+  environment: &taiyi-environment
+    JAVA_OPTS: -Denvironment=development -Xms512m -Xmx1g -Djava.net.preferIPv4Stack=true -DIGNITE_PERFORMANCE_SUGGESTIONS_DISABLED=true -DIGNITE_NO_ASCII=true
+    JWT_SECRET: this-is-a-very-long-jwt-secret-key-for-testing-in-cluster
+  networks:
+    - taiyi-cluster
+
+services:
+  taiyi-node-1:
+    <<: *taiyi
+    container_name: taiyi-node-1
+    hostname: taiyi-node-1
+    ports:
+      - "18831:1883"   # MQTT TCP
+      - "8883:8883"    # MQTT WebSocket
+      - "18081:8081"   # REST API
+    volumes:
+      - ./node1/config:/app/config
+    environment:
+      <<: *taiyi-environment
+      NODE_ID: taiyi-node-001
+
+  taiyi-node-2:
+    <<: *taiyi
+    container_name: taiyi-node-2
+    hostname: taiyi-node-2
+    ports:
+      - "18832:1883"   # MQTT TCP
+      - "8884:8883"    # MQTT WebSocket
+      - "18082:8081"   # REST API
+    volumes:
+      - ./node2/config:/app/config
+    environment:
+      <<: *taiyi-environment
+      NODE_ID: taiyi-node-002
+    depends_on:
+      - taiyi-node-1
+
+  taiyi-node-3:
+    <<: *taiyi
+    container_name: taiyi-node-3
+    hostname: taiyi-node-3
+    ports:
+      - "18833:1883"   # MQTT TCP
+      - "8885:8883"    # MQTT WebSocket
+      - "18083:8081"   # REST API
+    volumes:
+      - ./node3/config:/app/config
+    environment:
+      <<: *taiyi-environment
+      NODE_ID: taiyi-node-003
+    depends_on:
+      - taiyi-node-1
+
+networks:
+  taiyi-cluster:
+    driver: bridge
+
