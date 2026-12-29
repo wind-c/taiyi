@@ -116,7 +116,7 @@ dependencies {
   testImplementation("org.junit.jupiter:junit-jupiter:$junitJupiterVersion")
   testImplementation("io.vertx:vertx-unit")
   testImplementation("org.mockito:mockito-inline:4.11.0")
-  testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0")
+  testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
   testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
   testImplementation("org.apache.kafka:kafka-clients:3.6.1")
