@@ -115,7 +115,7 @@ dependencies {
   testImplementation("io.vertx:vertx-junit5")
   testImplementation("org.junit.jupiter:junit-jupiter:$junitJupiterVersion")
   testImplementation("io.vertx:vertx-unit")
-  testImplementation("org.mockito:mockito-inline:4.11.0")
+  testImplementation("org.mockito:mockito-inline:5.2.0")
   testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0")
   testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
