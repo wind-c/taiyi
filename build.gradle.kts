@@ -96,7 +96,7 @@ dependencies {
   implementation("com.github.jsqlparser:jsqlparser:5.3")
 
   // 8. AviatorScript - 高性能脚本语言
-  implementation("com.googlecode.aviator:aviator:5.4.3")
+  implementation("com.googlecode.aviator:aviator:5.4.4")
 
   // 9. LRU
   implementation("com.googlecode.concurrentlinkedhashmap:concurrentlinkedhashmap-lru:1.4.2")
