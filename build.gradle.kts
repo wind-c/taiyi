@@ -24,7 +24,7 @@ repositories {
 
 val vertxVersion = "5.2.1"
 val igniteVersion = "2.18.0"
-val camelVersion = "4.16.0"
+val camelVersion = "4.24.0"
 val junitJupiterVersion = "5.10.2"
 
 val launcherClassName = "com.wind.taiyi.Application"
