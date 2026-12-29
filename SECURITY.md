@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-Taiyi is under active development. Security fixes are applied to the latest release line and `master`.
+Taiyi is under active development. Security fixes are applied to the latest release line and `main`.
 
 | Version | Supported |
 | --- | --- |
-| 1.0.x / `master` | Yes |
+| 1.0.x / `main` | Yes |
 | Older snapshots and forks | No |
 
 ## Reporting a Vulnerability

@@ -55,7 +55,7 @@ See the [operations documentation](docs/en/operations.md) for the E2E setup and 
 
 ## Pull Request Process
 
-1. Fork the repository and create a branch from `master` using a descriptive name such as `fix/session-expiry` or `feat/http-connector-timeout`.
+1. Fork the repository and create a branch from `main` using a descriptive name such as `fix/session-expiry` or `feat/http-connector-timeout`.
 2. Make the smallest useful change and run the relevant tests locally.
 3. Keep secrets, certificates, private endpoints, and personal paths out of commits and logs.
 4. Fill in the pull request template with the motivation, change summary, and verification evidence.
