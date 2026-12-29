@@ -104,7 +104,7 @@ dependencies {
   // 10. Observability
   implementation("io.micrometer:micrometer-core:1.11.0")
   implementation("io.micrometer:micrometer-registry-prometheus:1.11.0")
-  implementation("io.opentelemetry:opentelemetry-api:1.31.0")
+  implementation("io.opentelemetry:opentelemetry-api:1.69.1")
   implementation("io.opentelemetry:opentelemetry-sdk:1.31.0")
   implementation("io.opentelemetry:opentelemetry-exporter-otlp:1.31.0")
   implementation("io.opentelemetry:opentelemetry-context:1.31.0")
